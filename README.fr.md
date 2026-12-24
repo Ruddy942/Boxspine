@@ -19,13 +19,17 @@ Un bouton transforme les jaquettes en étagère. Chaque tranche prend les couleu
 
 ## Chaque jeu a sa page
 
-Images, résumé, durée, ta note. Et ce qui compte pour un collectionneur : boîte, notice, état du disque, édition, prix payé. Il manque la notice ? Son icône passe en rouge. Vois les jeux qui te manquent dans une licence et ajoute-les à tes envies.
+- **Le jeu** : images, résumé, durée, ta note.
+- **Ton exemplaire** : boîte, notice, état du disque, édition, prix payé. Il manque la notice ? Son icône passe en rouge.
+- **La licence** : vois les jeux qui te manquent et ajoute-les à tes envies.
 
 ![La page d'un jeu, et un jeu sans notice sur téléphone](docs/images/game.webp)
 
 ## Dans ta poche
 
-**En brocante :** tape le titre ou scanne le code-barres, et sache si tu l'as déjà. **Sur le canapé :** laisse Boxspine choisir le jeu de ce soir. **En décembre :** revois ton année.
+- **En brocante** : tape le titre ou scanne le code-barres, et sache si tu l'as déjà.
+- **Sur le canapé** : laisse Boxspine choisir le jeu de ce soir.
+- **En décembre** : revois ton année.
 
 ![Je l'ai déjà, jeu au hasard et bilan de l'année, sur téléphone](docs/images/phones.webp)
 
@@ -54,7 +58,9 @@ Ouvre ensuite `http://adresse-du-serveur:8090`.
 
 ## Jaquettes
 
-Les jaquettes et les infos viennent d'[IGDB](https://www.igdb.com), avec une clé gratuite. Réglages → **Jaquettes en ligne** explique comment l'obtenir. Sans clé, tout s'ajoute à la main, avec tes propres photos.
+Les jaquettes et les infos viennent d'[IGDB](https://www.igdb.com), avec une clé gratuite. Réglages → **Jaquettes en ligne** explique comment l'obtenir.
+
+Sans clé, tout s'ajoute à la main, avec tes propres photos.
 
 ## Importer ta liste
 
@@ -64,13 +70,23 @@ Une ligne par jeu, avec une colonne « Titre » et une colonne « Console ». La
 
 ## Tes données
 
-Ta collection reste sur ton serveur : une base SQLite et un dossier d'images. Pas de compte, pas de pistage, pas de pub. Réglages → **Copie de ma collection** enregistre tout dans un seul fichier.
+Ta collection reste sur ton serveur : une base SQLite et un dossier d'images. Pas de compte, pas de pistage, pas de pub.
 
-Boxspine ne va en ligne que pour chercher des infos : IGDB (infos et jaquettes), Wikipédia (résumés) et UPCitemdb (codes-barres et photos d'accessoires).
+Réglages → **Copie de ma collection** enregistre tout dans un seul fichier.
+
+Boxspine ne va en ligne que pour chercher des infos :
+
+- **IGDB** : infos et jaquettes.
+- **Wikipédia** : résumés.
+- **UPCitemdb** : codes-barres et photos d'accessoires.
 
 ## Sous le capot
 
-Python et SQLite côté serveur, JavaScript simple dans le navigateur. Deux dépendances : Pillow (images) et zxing-cpp (codes-barres). Rien à compiler.
+- Python et SQLite côté serveur, JavaScript simple dans le navigateur.
+- Deux dépendances : Pillow (images) et zxing-cpp (codes-barres).
+- Rien à compiler.
+
+Pour lancer les tests :
 
 ```
 pip install -r requirements.txt
@@ -81,8 +97,17 @@ Les textes anglais sont dans `static/langue-en.js`. Les tests signalent ceux qui
 
 ## Licence
 
-Boxspine est gratuit pour un usage non commercial. Tu peux le modifier pour toi, proposer des améliorations ici et partager des extensions gratuites. Tu ne peux ni le vendre ni le redistribuer : partage plutôt le lien de cette page. Voir la [licence](LICENSE.md) (en anglais).
+Boxspine est gratuit pour un usage non commercial.
+
+- **Tu peux** le modifier pour toi, proposer des améliorations ici et partager des extensions gratuites.
+- **Tu ne peux pas** le vendre ni le redistribuer : partage plutôt le lien de cette page.
+
+Voir la [licence](LICENSE.md) (en anglais).
 
 ## Crédits
 
-Infos des jeux : [IGDB](https://www.igdb.com). Résumés : [Wikipédia](https://www.wikipedia.org) (CC BY-SA). Photos du matériel : Wikimedia Commons, [sous leurs propres licences](static/credits.txt). Les jaquettes et les noms des jeux appartiennent à leurs propriétaires.
+- Infos des jeux : [IGDB](https://www.igdb.com).
+- Résumés : [Wikipédia](https://www.wikipedia.org) (CC BY-SA).
+- Photos du matériel : Wikimedia Commons, [sous leurs propres licences](static/credits.txt).
+
+Les jaquettes et les noms des jeux appartiennent à leurs propriétaires.

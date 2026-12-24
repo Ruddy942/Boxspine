@@ -19,13 +19,17 @@ One button turns the covers into a shelf. Every spine takes the colors of its co
 
 ## Every game has its page
 
-Artwork, summary, playtime, your rating. And what matters to a collector: box, manual, disc condition, edition, price paid. A missing manual? Its icon turns red. See which games you're missing in a series, and add them to your wishlist.
+- **The game**: artwork, summary, playtime, your rating.
+- **Your copy**: box, manual, disc condition, edition, price paid. A missing manual? Its icon turns red.
+- **The series**: see which games you're missing, and add them to your wishlist.
 
 ![The page of a game, and one with a missing manual on a phone](docs/images/game.webp)
 
 ## In your pocket
 
-**At the flea market:** type the title or scan the barcode, and know if you already have it. **On the couch:** let Boxspine pick tonight's game. **In December:** look back on your year.
+- **At the flea market**: type the title or scan the barcode, and know if you already have it.
+- **On the couch**: let Boxspine pick tonight's game.
+- **In December**: look back on your year.
 
 ![Do I have it, random game and year in review, on a phone](docs/images/phones.webp)
 
@@ -54,7 +58,9 @@ Then open `http://your-server:8090`.
 
 ## Covers
 
-Covers and game details come from [IGDB](https://www.igdb.com), with a free key. Settings → **Online covers** explains how to get one. Without a key, you can still add everything by hand, with your own photos.
+Covers and game details come from [IGDB](https://www.igdb.com), with a free key. Settings → **Online covers** explains how to get one.
+
+Without a key, you can still add everything by hand, with your own photos.
 
 ## Import your list
 
@@ -64,13 +70,23 @@ One row per game, with a "Title" column and a "Console" column. Most other lists
 
 ## Your data
 
-Your collection stays on your server: one SQLite database and a folder of images. No account, no tracking, no ads. Settings → **Backup** saves everything to a single file.
+Your collection stays on your server: one SQLite database and a folder of images. No account, no tracking, no ads.
 
-Boxspine only goes online to look things up: IGDB (game details and covers), Wikipedia (summaries) and UPCitemdb (barcodes and accessory photos).
+Settings → **Backup** saves everything to a single file.
+
+Boxspine only goes online to look things up:
+
+- **IGDB**: game details and covers.
+- **Wikipedia**: summaries.
+- **UPCitemdb**: barcodes and accessory photos.
 
 ## Under the hood
 
-Python and SQLite on the server, plain JavaScript in the browser. Two dependencies: Pillow (images) and zxing-cpp (barcodes). No build step.
+- Python and SQLite on the server, plain JavaScript in the browser.
+- Two dependencies: Pillow (images) and zxing-cpp (barcodes).
+- No build step.
+
+To run the tests:
 
 ```
 pip install -r requirements.txt
@@ -81,8 +97,17 @@ The English texts are in `static/langue-en.js`. The tests list anything left unt
 
 ## License
 
-Boxspine is free for noncommercial use. You can change it for yourself, propose improvements here, and share free add-ons. You can't sell it or redistribute it: share the link to this page instead. See the [license](LICENSE.md).
+Boxspine is free for noncommercial use.
+
+- **You can** change it for yourself, propose improvements here, and share free add-ons.
+- **You can't** sell it or redistribute it: share the link to this page instead.
+
+See the [license](LICENSE.md).
 
 ## Credits
 
-Game data from [IGDB](https://www.igdb.com). Summaries from [Wikipedia](https://www.wikipedia.org) (CC BY-SA). Hardware photos from Wikimedia Commons, [under their own licenses](static/credits.txt). Game covers and names belong to their owners.
+- Game data: [IGDB](https://www.igdb.com).
+- Summaries: [Wikipedia](https://www.wikipedia.org) (CC BY-SA).
+- Hardware photos: Wikimedia Commons, [under their own licenses](static/credits.txt).
+
+Game covers and names belong to their owners.
