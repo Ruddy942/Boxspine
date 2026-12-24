@@ -7,6 +7,12 @@
 
 ![Boxspine sur ordinateur et téléphone](docs/images/hero.webp)
 
+## Toutes tes consoles, pas qu'une seule marque
+
+- **PlayStation, Nintendo, Xbox, Sega et PC** : 29 consoles sont prêtes à l'emploi, de la NES à la Switch 2.
+- **Neo Geo, Atari, PC Engine…** : tape le nom dans les Réglages et la console s'ajoute, avec ses jaquettes.
+- **Les consoles et les accessoires** se rangent aussi dans ta collection, avec plus de 150 photos fournies.
+
 ## Toutes tes jaquettes d'un coup d'œil
 
 Chaque jeu avec sa jaquette et sa console, trié par licence, par année ou par note. Repère ce qui est fini, ce qui attend et ce que tu as prêté.
@@ -37,7 +43,6 @@ Un bouton transforme les jaquettes en étagère. Chaque tranche prend les couleu
 
 ## Et aussi
 
-- **Consoles et accessoires**, avec leurs photos.
 - **Prêts** : qui a emprunté quoi, et depuis quand.
 - **Import** de ta liste Excel ou CSV, export quand tu veux.
 - **Profils** pour toute la famille, avec un mot de passe facultatif.
@@ -51,8 +56,8 @@ Boxspine marche avec ou sans Docker. Choisis selon ce que tu as :
 | Tu as… | Comment l'installer |
 |---|---|
 | 🪟 **Un PC Windows** | Télécharge [Boxspine.exe](https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe) et double-clique dessus ([détails](docs/install.fr.md#sur-un-pc-windows)) |
-| 📦 **Proxmox (conteneur LXC)** | [Directement dans un conteneur, sans Docker](docs/install.fr.md#sans-docker) |
-| 🐧 **Linux : Debian, Ubuntu…** | [Sans Docker](docs/install.fr.md#sans-docker), ou [avec Docker](docs/install.fr.md#en-ligne-de-commande) |
+| 📦 **Proxmox (conteneur LXC)** | [Directement dans un conteneur, sans Docker](#sans-docker) |
+| 🐧 **Linux : Debian, Ubuntu…** | [Sans Docker](#sans-docker), ou [avec Docker](docs/install.fr.md#en-ligne-de-commande) |
 | 🐳 **Docker** | [Trois commandes](#avec-docker) |
 | 🗄️ **Un NAS : Synology, Portainer…** | [Un fichier à coller, sans ligne de commande](docs/install.fr.md#sans-ligne-de-commande) |
 | 🍓 **Un Raspberry Pi** (système 64 bits) | [Avec Docker](docs/install.fr.md#en-ligne-de-commande) |
@@ -63,6 +68,23 @@ Boxspine marche avec ou sans Docker. Choisis selon ce que tu as :
 **Que faut-il comme machine ?** 1 cœur, 512 Mo de mémoire et 8 Go de disque suffisent largement, pour environ 13 000 jeux ([configuration conseillée](docs/install.fr.md#configuration-conseillée)).
 
 **Tu veux l'ouvrir hors de chez toi ?** Utilise un [VPN personnel](docs/install.fr.md#hors-de-chez-toi), ou installe-le sur un [VPS](docs/install.fr.md#sur-un-vps).
+
+### Sans Docker
+
+Dans la console d'un conteneur Proxmox (LXC), ou sur Debian et Ubuntu, en `root` :
+
+```
+apt update
+apt install -y git python3-venv
+git clone https://github.com/Ruddy942/Boxspine.git /opt/boxspine
+python3 -m venv /opt/boxspine/venv
+/opt/boxspine/venv/bin/pip install -r /opt/boxspine/requirements.txt
+useradd --system --no-create-home boxspine
+cp /opt/boxspine/boxspine.service /etc/systemd/system/
+systemctl enable --now boxspine
+```
+
+Ouvre ensuite `http://adresse-du-serveur:8090`, avec l'adresse du conteneur si tu es sur Proxmox. La suite est dans le [guide](docs/install.fr.md#sans-docker).
 
 ### Avec Docker
 
