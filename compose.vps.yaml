@@ -1,0 +1,32 @@
+# Boxspine on a VPS, with its own HTTPS address.
+# Steps: docs/install.md, "On a VPS"
+services:
+  boxspine:
+    image: ghcr.io/ruddy942/boxspine:latest
+    container_name: boxspine
+    ports:
+      - "127.0.0.1:8090:8090"  # only reachable from the VPS itself
+    volumes:
+      - boxspine:/data
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  https:
+    image: caddy:2
+    container_name: boxspine-https
+    command: caddy reverse-proxy --from "${DOMAIN:?Put your domain name in the .env file}" --to boxspine:8090
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - https:/data
+    depends_on:
+      - boxspine
+    restart: unless-stopped
+
+volumes:
+  boxspine:
+    name: boxspine
+  https:
+    name: boxspine-https

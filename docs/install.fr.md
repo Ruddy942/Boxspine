@@ -1,14 +1,15 @@
 # Installer Boxspine
 
-Boxspine tourne sur une machine qui reste allumée chez toi (serveur, NAS, Raspberry Pi, vieux PC). Tu l'ouvres ensuite dans le navigateur de ton ordinateur ou de ton téléphone.
+Boxspine tourne sur une machine qui reste allumée : chez toi (serveur, NAS, Raspberry Pi, vieux PC) ou sur un petit serveur loué (VPS). Tu l'ouvres ensuite dans le navigateur de ton ordinateur ou de ton téléphone.
 
 | Tu as… | Suis |
 |---|---|
 | Un NAS ou un serveur avec une interface web (Synology, Portainer…) | [Sans ligne de commande](#sans-ligne-de-commande) |
 | Un serveur Linux, un Raspberry Pi, une machine virtuelle | [En ligne de commande](#en-ligne-de-commande) |
 | Une machine Linux où tu ne veux pas de Docker, ou un conteneur Proxmox | [Sans Docker](#sans-docker) |
+| Rien chez toi, ou l'envie d'une adresse qui s'ouvre de partout | [Sur un VPS](#sur-un-vps) |
 
-Déjà installé ? Vois comment [l'ouvrir hors de chez toi](#hors-de-chez-toi).
+Déjà installé chez toi ? Vois comment [l'ouvrir hors de chez toi](#hors-de-chez-toi).
 
 Il faut environ 300 Mo d'espace, plus les images de tes jeux, et une machine 64 bits (Intel, AMD ou ARM).
 
@@ -139,6 +140,64 @@ sudo /opt/boxspine/venv/bin/pip install -r /opt/boxspine/requirements.txt
 sudo systemctl restart boxspine
 ```
 
+## Sur un VPS
+
+Tu loues un petit serveur, tu installes Boxspine dessus et tu l'ouvres comme n'importe quel site. La page est visible de tout Internet : ces étapes ajoutent donc aussi le HTTPS et un mot de passe.
+
+Il te faut :
+
+- un VPS sous Debian ou Ubuntu, où rien d'autre n'utilise les ports 80 et 443,
+- un nom de domaine (ou un sous-domaine) qui pointe vers l'adresse du VPS : un enregistrement `A`, chez l'entreprise où tu as acheté le nom.
+
+### 1. Installer Docker sur le VPS
+
+Connecte-toi au VPS et installe Docker : étapes 1 et 2 de [En ligne de commande](#en-ligne-de-commande).
+
+### 2. Télécharger les réglages
+
+Remplace `jeux.exemple.fr` par ton nom de domaine :
+
+```
+mkdir -p ~/boxspine && cd ~/boxspine
+curl -fL -o compose.yaml https://raw.githubusercontent.com/Ruddy942/Boxspine/main/compose.vps.yaml
+echo "DOMAIN=jeux.exemple.fr" > .env
+```
+
+### 3. Lancer Boxspine, encore caché
+
+```
+sudo docker compose up -d boxspine
+```
+
+Pour l'instant, seul le VPS peut l'ouvrir.
+
+### 4. Mettre ton mot de passe
+
+Sur **ton ordinateur**, ouvre un deuxième terminal. Cette commande te donne un accès privé au VPS ; laisse-la ouverte :
+
+```
+ssh -L 8090:localhost:8090 utilisateur@adresse-du-vps
+```
+
+Ouvre `http://localhost:8090` dans ton navigateur, clique sur ton avatar en haut à droite et mets un **mot de passe long**. Si tu ajoutes d'autres profils, donne-leur-en un aussi.
+
+Le port 8090 est déjà pris sur ton ordinateur ? Tape `-L 8091:localhost:8090` et ouvre `:8091`.
+
+### 5. Mettre en ligne
+
+Sur le VPS :
+
+```
+cd ~/boxspine
+sudo docker compose up -d
+```
+
+Ouvre `https://jeux.exemple.fr` : Boxspine demande ton mot de passe. Le certificat est demandé et renouvelé tout seul ; la première fois peut prendre une minute.
+
+Si la page ne s'ouvre pas, vérifie que le nom pointe vers le VPS et que les ports 80 et 443 sont ouverts chez ton hébergeur, puis regarde `sudo docker compose logs --tail 50 https`.
+
+Les [commandes utiles](#commandes-utiles) sont les mêmes. Pense aussi à mettre à jour le VPS lui-même : `sudo apt update && sudo apt upgrade`.
+
 ## Ouvrir Boxspine
 
 Dans le navigateur d'un appareil du même réseau, tape l'adresse du serveur suivie de `:8090`, par exemple :
@@ -155,17 +214,22 @@ Tu ne connais pas l'adresse ? Tape `hostname -I` sur le serveur : c'est le premi
 
 ## Hors de chez toi
 
-Chez toi, il n'y a rien à régler. Pour ouvrir Boxspine de l'extérieur, il faut l'un des deux :
+Chez toi, il n'y a rien à régler. Pour ouvrir Boxspine de l'extérieur, choisis :
 
-| | Comment ça marche | Pour qui |
+| | Où est ta collection | Comment tu l'ouvres |
 |---|---|---|
-| **VPN personnel** (conseillé) | Ton téléphone rejoint ton réseau de n'importe où. Boxspine reste invisible depuis Internet. | Presque tout le monde |
-| **VPS** (petit serveur loué) | Il donne une adresse publique à Boxspine et renvoie les visites chez toi. | Si tu sais déjà gérer un serveur |
+| **VPN personnel** | Chez toi | Tu actives le VPN, puis tu ouvres l'adresse habituelle |
+| **VPS** | Sur un petit serveur loué | Tu ouvres une page web, de n'importe où |
 
-- **VPN personnel** : avec [WireGuard](https://www.wireguard.com/), souvent intégré à la box ou au NAS, ou [Tailscale](https://tailscale.com/), qui marche sans ouvrir de port sur la box. Active le VPN, puis ouvre l'adresse du serveur suivie de `:8090` (avec Tailscale, l'adresse qu'il donne au serveur).
-- **VPS** : relie-le à ton réseau par un VPN et installe dessus un proxy HTTPS, comme [Caddy](https://caddyserver.com/). **Mets d'abord un mot de passe à chaque profil** : tout le monde peut atteindre l'adresse.
+**VPN personnel**
 
-Un abonnement VPN qui sert à masquer ton adresse (NordVPN et autres) ne fait pas ça.
+- [WireGuard](https://www.wireguard.com/) est souvent intégré à la box ou au NAS.
+- [Tailscale](https://tailscale.com/) marche sans ouvrir de port sur la box. Utilise l'adresse qu'il donne au serveur, suivie de `:8090`.
+- Un abonnement VPN qui sert à masquer ton adresse (NordVPN et autres) ne fait pas ça.
+
+**VPS**
+
+Installe Boxspine directement [sur le VPS](#sur-un-vps). Tu as déjà une collection chez toi ? Réglages → **Copie de ma collection** sur l'ancien, puis « Remettre une copie » sur le nouveau.
 
 **N'ouvre pas le port 8090 directement sur ta box** : la connexion n'est pas chiffrée, mots de passe compris.
 
