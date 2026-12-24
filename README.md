@@ -74,7 +74,13 @@ One row per game, with a "Title" column and a "Console" column. Most other lists
 
 ## Your data
 
-Your collection stays on your server: one SQLite database and a folder of images. No account, no tracking, no ads.
+Your collection is stored **locally, on your own machine**: one SQLite database and a folder of images. No account, no cloud, no tracking, no ads.
+
+| Installed… | Your collection is in |
+|---|---|
+| On a Windows PC | `%LOCALAPPDATA%\Boxspine` |
+| With Docker | the `boxspine` volume |
+| Without Docker | `/var/lib/boxspine` |
 
 Settings → **Backup** saves everything to a single file.
 

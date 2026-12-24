@@ -74,7 +74,13 @@ Une ligne par jeu, avec une colonne « Titre » et une colonne « Console ». La
 
 ## Tes données
 
-Ta collection reste sur ton serveur : une base SQLite et un dossier d'images. Pas de compte, pas de pistage, pas de pub.
+Ta collection est stockée **en local, sur ta machine** : une base SQLite et un dossier d'images. Pas de compte, pas de cloud, pas de pistage, pas de pub.
+
+| Installé… | Ta collection est dans |
+|---|---|
+| Sur un PC Windows | `%LOCALAPPDATA%\Boxspine` |
+| Avec Docker | le volume `boxspine` |
+| Sans Docker | `/var/lib/boxspine` |
 
 Réglages → **Copie de ma collection** enregistre tout dans un seul fichier.
 
