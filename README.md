@@ -97,6 +97,10 @@ Boxspine only goes online to look things up:
 
 [Tell us here](https://github.com/Ruddy942/Boxspine/issues/new/choose), in English or French.
 
+## Support Boxspine
+
+Boxspine is free and stays free. If you like it, you can [buy me a coffee](https://ko-fi.com/ruddy942).
+
 ## Under the hood
 
 - Python and SQLite on the server, plain JavaScript in the browser.

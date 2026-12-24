@@ -97,6 +97,10 @@ Boxspine ne va en ligne que pour chercher des infos :
 
 [Écris-le ici](https://github.com/Ruddy942/Boxspine/issues/new/choose), en français ou en anglais.
 
+## Soutenir Boxspine
+
+Boxspine est gratuit et le restera. Si tu l'aimes bien, tu peux [m'offrir un café](https://ko-fi.com/ruddy942).
+
 ## Sous le capot
 
 - Python et SQLite côté serveur, JavaScript simple dans le navigateur.
