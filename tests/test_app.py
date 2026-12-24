@@ -20,6 +20,7 @@ import app  # noqa: E402
 from PIL import Image  # noqa: E402
 
 app.igdb.keys = lambda: None  # aucune recherche en ligne
+app.latest["until"] = float("inf")
 
 
 class Navigateur:
@@ -316,6 +317,29 @@ class Tests(unittest.TestCase):
 
     def test_autre_site_refuse(self):
         self.assertEqual(self.nav("POST", "/api/objets", {"titre": "A", "console_id": 1}, X_Boxspine="0")[0], 403)
+
+    def test_nouvelle_version(self):
+        self.addCleanup(app.latest.update, version="", until=float("inf"))
+        self.addCleanup(setattr, app, "http", app.http)
+        def sortie(tag):
+            def http(url, **_):
+                self.appels += 1
+                if tag is None:
+                    raise OSError
+                return json.dumps({"tag_name": tag}).encode()
+            self.appels, app.http = 0, http
+            app.latest.update(version="", until=0)
+            return self.nav("GET", "/api/nouveautes")[1]["nouvelle"]
+        major, minor, patch = app.numbers(app.VERSION)
+        self.assertEqual(sortie(f"v{major}.{minor + 10}.0"), f"{major}.{minor + 10}.0")
+        self.nav("GET", "/api/nouveautes")
+        self.assertEqual(self.appels, 1)  # une fois par jour
+        for tag in (f"v{app.VERSION}", "v0.9.9", "n'importe quoi", None):
+            self.assertIsNone(sortie(tag), tag)
+        self.nav("POST", "/api/apparence", {"nouveautes": "non"})
+        self.assertIsNone(sortie("v99.0.0"))
+        self.assertEqual(self.appels, 0)
+        self.assertEqual(self.nav("GET", "/api/tout")[1]["version"], app.VERSION)
 
     def test_mot_de_passe_oublie(self):
         self.nav("PUT", "/api/profil/mdp", {"nouveau": "secret1"})

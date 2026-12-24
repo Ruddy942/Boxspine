@@ -32,7 +32,7 @@ Après quelques secondes, Boxspine s'ouvre dans ton navigateur, avec cette petit
 - **Sur ton téléphone**, tape la deuxième adresse. Il doit être sur le même Wi-Fi.
 - **Pour arrêter**, ferme la petite fenêtre. **Pour relancer**, double-clique sur `Boxspine.exe`.
 - **Ta collection** est stockée sur ce PC, dans `%LOCALAPPDATA%\Boxspine`. Colle ceci dans la barre d'adresse de l'Explorateur pour l'ouvrir.
-- **Pour mettre à jour**, ferme Boxspine, télécharge le nouveau fichier et remplace l'ancien. Ta collection reste.
+- **Pour mettre à jour** : un point rouge sur le bouton Réglages signale une nouvelle version. Ferme Boxspine, télécharge le nouveau fichier et remplace l'ancien. Ta collection reste.
 - **Pour désinstaller**, supprime `Boxspine.exe`. Pour effacer aussi ta collection, supprime son dossier.
 
 Tu passes à un serveur plus tard ? Réglages → **Copie de ma collection** sur le PC, puis « Remettre une copie » sur le serveur.

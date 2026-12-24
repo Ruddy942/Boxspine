@@ -89,6 +89,11 @@ Boxspine ne va en ligne que pour chercher des infos :
 - **IGDB** : infos et jaquettes.
 - **Wikipédia** : résumés.
 - **UPCitemdb** : codes-barres et photos d'accessoires.
+- **GitHub** : y a-t-il une nouvelle version ? Une fois par jour, désactivable dans les Réglages.
+
+## Un problème, une idée ?
+
+[Écris-le ici](https://github.com/Ruddy942/Boxspine/issues/new/choose), en français ou en anglais.
 
 ## Sous le capot
 

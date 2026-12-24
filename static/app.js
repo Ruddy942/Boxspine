@@ -363,6 +363,15 @@ function onglets() {
   barre.scrollLeft = Math.min(actif.offsetLeft - 8, Math.max(glisse, actif.offsetLeft + actif.offsetWidth + 8 - barre.clientWidth));
 }
 const importerBouton = () => { const f = $("[data-liste]").cloneNode(); return el("label", { class: "btn" }, t("Importer une liste"), f); };
+// Tant que la collection est vide : les trois étapes pour bien commencer
+function bienvenue() {
+  const p = moi(), nomme = p.nom !== "Player 1" || p.avatar !== "manette:0";
+  const etape = (fait, titre, texte, ...boutons) => el("li", { class: fait ? "fait" : "" }, el("div", {}, el("b", {}, titre), el("span", {}, fait ? t("C'est fait.") : texte)), el("div", {}, ...boutons));
+  return [el("strong", {}, t("Bienvenue dans Boxspine")), el("ol", { class: "debuts" },
+    etape(nomme, t("Ton profil"), t("Choisis ton nom et ton avatar."), el("button", { class: "btn", type: "button", onclick: () => $("#btn-profil").click() }, t("Choisir"))),
+    etape(etat.igdb, t("Les jaquettes"), t("Une clé gratuite les ajoute toutes seules."), el("button", { class: "btn", type: "button", onclick: () => { $("#btn-reglages").click(); const corps = $("#reglages .corps"); corps.scrollTop = $("#en-ligne").offsetTop - corps.offsetTop; } }, t("Activer"))),
+    etape(false, t("Tes jeux"), t("Un par un, ou avec ta liste Excel."), el("button", { class: "btn fort", type: "button", onclick: nouveau }, t("Ajouter")), importerBouton()))];
+}
 function afficher() {
   onglets();
   const [, , test] = ONGLETS.find(([id]) => id === etat.onglet);
@@ -429,7 +438,8 @@ function afficher() {
   $(".barre").hidden = !dansOnglet.length;
   const vide = $("#vide");
   vide.hidden = vus.length > 0;
-  if (!vus.length) {
+  if (!etat.objets.length && etat.onglet === "collection") vide.replaceChildren(...bienvenue());
+  else if (!vus.length) {
     const [titre, texte] = dansOnglet.length ? [t("Rien ne correspond"), t("Change la recherche ou les filtres.")] : VIDES[etat.onglet];
     vide.replaceChildren(el("strong", {}, titre), texte);
     if (!dansOnglet.length && !["pretes", "incomplets"].includes(etat.onglet)) vide.append(el("div", {}, el("button", { class: "btn fort", type: "button", onclick: nouveau }, t("Ajouter")), !etat.objets.length && importerBouton()));
@@ -1132,8 +1142,23 @@ function changerLangue(choix) {
   return true;
 }
 
+// ------------------------------------------------------------------ nouvelle version
+async function chercherVersion() {
+  const { nouvelle } = await api("/api/nouveautes").catch(() => ({}));
+  $("#btn-reglages").classList.toggle("point", !!nouvelle);
+  $("#nouvelle").hidden = !nouvelle;
+  $("#nouvelle").textContent = nouvelle ? t("Télécharger la version {version}", { version: nouvelle }) : "";
+}
+$("#nouveautes").addEventListener("change", async (e) => {
+  try {
+    etat.apparence = await api("/api/apparence", "POST", { nouveautes: e.target.checked ? "oui" : "non" });
+    chercherVersion();
+  } catch (err) { e.target.checked = !e.target.checked; message(err.message); }
+});
+
 // ------------------------------------------------------------------ réglages
 function majReglages() {
+  $("#nouveautes").checked = etat.apparence.nouveautes === "oui";
   $("#igdb-etat").textContent = etat.igdb ? t("Activées.") : t("Une clé IGDB gratuite est nécessaire :");
   $("#igdb-aide").hidden = etat.igdb;
   $("#igdb-actions").hidden = !etat.igdb;
@@ -1535,6 +1560,7 @@ function recevoir({ objets, consoles, igdb, apparence, profil, profils }) {
 $("#btn-ajout").addEventListener("click", nouveau);
 $("#btn-code").addEventListener("click", ouvrirCode);
 $("#btn-reglages").addEventListener("click", () => { $("#igdb-info").textContent = ""; $("#console-info").textContent = $("#liste-info").textContent = ""; choisirCopie(null); majReglages(); fenetre($("#reglages")); });
+for (const d of ["#profil", "#reglages"]) $(d).addEventListener("close", () => { if (!etat.objets.length) afficher(); });
 document.querySelectorAll("[data-fermer]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
 $("#q").addEventListener("input", () => { versListe(); afficher(); });
 $("#tri").addEventListener("input", () => { etat.inverse = false; afficher(); });
@@ -1559,6 +1585,9 @@ document.addEventListener("visibilitychange", async () => {
       afficher();
     }).catch(() => {});
     $("#bloc-photo").hidden = !tout.photo;
+    $("#version").textContent = tout.version;
+    $("#probleme").href = `https://github.com/Ruddy942/Boxspine/issues/new?template=bug.yml&version=${tout.version}`;
+    if (etat.profil) chercherVersion();
   } catch (err) {
     $("#vide").hidden = false;
     $("#vide").replaceChildren(el("strong", {}, t("Impossible de charger la collection")), err.message);

@@ -1,7 +1,8 @@
 """Boxspine : suivi local d'une collection de jeux vidéo.
 
 Tout est stocké dans DATA_DIR : boxspine.db (SQLite), jaquettes/, avatars/ et igdb.json (clé IGDB).
-Seules sorties vers Internet : IGDB et Wikipédia (titres cherchés), UPCitemdb (codes-barres cherchés).
+Seules sorties vers Internet : IGDB et Wikipédia (titres cherchés), UPCitemdb (codes-barres cherchés),
+GitHub (dernière version sortie, une fois par jour, si le réglage est actif).
 Les photos de consoles et d'accessoires (static/materiel) sont fournies avec l'appli.
 
 Mot de passe oublié : python3 app.py sans-mot-de-passe "Nom du profil"
@@ -50,6 +51,8 @@ try:
 except ImportError:  # l'appli marche sans, la lecture sur photo est juste indisponible
     zxingcpp = None
 
+VERSION = "1.2.0"  # le numéro de l'étiquette git, sans le v
+RELEASES = "https://api.github.com/repos/Ruddy942/Boxspine/releases/latest"
 DATA = Path(os.environ.get("DATA_DIR", "/data"))
 HOST = os.environ.get("HOST", "0.0.0.0")
 PORT = int(os.environ.get("PORT", "8090"))
@@ -62,7 +65,8 @@ TRADUCTIONS = {p.stem[7:]: json.loads("{" + p.read_text(encoding="utf-8").split(
 LOOKS = {"theme": ("sombre", "noir", "clair", "playstation", "xbox", "nintendo"),
          "boutons": ("neutre", "auto", "playstation", "xbox", "nintendo"),
          "langue": ("", "fr", *TRADUCTIONS),  # vide : celle du navigateur
-         "monnaie": ("", "EUR", "USD", "GBP", "CAD", "AUD", "CHF", "JPY")}
+         "monnaie": ("", "EUR", "USD", "GBP", "CAD", "AUD", "CHF", "JPY"),
+         "nouveautes": ("oui", "non")}  # prévenir quand une nouvelle version sort
 LANGUAGES = LOOKS["langue"][1:]
 MAX_BODY = 25 * 1024 * 1024
 Image.MAX_IMAGE_PIXELS = 80_000_000
@@ -1443,7 +1447,31 @@ def everything():
     with base() as con:
         return {"consoles": [dict(r) for r in con.execute("SELECT * FROM consoles ORDER BY ajoutee, id")],
                 "objets": [without_profile(r) for r in con.execute("SELECT * FROM objets WHERE profil=?", (moi(),))],
-                "igdb": igdb.keys() is not None, "photo": zxingcpp is not None, "apparence": look(), "profil": moi(), "profils": profiles()}
+                "igdb": igdb.keys() is not None, "version": VERSION, "photo": zxingcpp is not None, "apparence": look(), "profil": moi(), "profils": profiles()}
+
+
+latest = {"version": "", "until": 0.0}
+latest_lock = threading.Lock()
+
+
+def numbers(version):
+    return tuple(int(n) for n in version.split("."))
+
+
+def new_version():
+    """La version sortie depuis celle-ci, ou rien. GitHub est interrogé une fois par jour au plus."""
+    if look()["nouveautes"] != "oui":
+        return {"nouvelle": None}
+    with latest_lock:
+        if time.time() > latest["until"]:
+            latest["until"] = time.time() + 86400
+            try:
+                tag = str(json.loads(http(RELEASES, timeout=6)).get("tag_name") or "")
+                latest["version"] = tag[1:] if re.fullmatch(r"v\d{1,4}(\.\d{1,4}){2}", tag) else ""
+            except (OSError, ValueError, AttributeError):  # hors ligne : on garde ce que l'on savait
+                latest["until"] = time.time() + 3600
+        found = latest["version"]
+    return {"nouvelle": found if found and numbers(found) > numbers(VERSION) else None}
 
 
 def save_igdb(h):
@@ -1469,6 +1497,7 @@ ROUTES = [
     ("PUT", r"/api/profil/mdp", change_password),
     ("DELETE", r"/api/profil", delete_profile),
     ("GET", r"/api/tout", lambda h: everything()),
+    ("GET", r"/api/nouveautes", lambda h: new_version()),
     ("GET", r"/api/recherche", lambda h: search(h.arg("q"), h.arg("console"))),
     ("GET", r"/api/code/(\d{1,20})", lambda h, code: barcode(code)),
     ("POST", r"/api/code/photo", lambda h: read_photo(h.body())),

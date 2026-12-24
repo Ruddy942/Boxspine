@@ -1,0 +1,11 @@
+name: Idea / Idée
+description: Something you'd like in Boxspine. / Ce que tu aimerais dans Boxspine.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea / Ton idée
+      description: What would it help you do? In English or French. / À quoi ça te servirait ? En français ou en anglais.
+    validations:
+      required: true

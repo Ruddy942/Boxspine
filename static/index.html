@@ -170,7 +170,7 @@
         <option value="CAD">Dollar canadien ($)</option><option value="AUD">Dollar australien ($)</option><option value="CHF">Franc suisse</option><option value="JPY">Yen (¥)</option>
       </select>
     </section>
-    <section><h3>Jaquettes en ligne</h3>
+    <section id="en-ligne"><h3>Jaquettes en ligne</h3>
       <p id="igdb-etat" class="info"></p>
       <div id="igdb-aide">
         <ol>
@@ -209,6 +209,12 @@
       <div id="copie-accord" hidden><p></p><button type="button" class="btn danger" id="copie-oui">Remplacer ma collection</button><button type="button" class="btn discret" id="copie-non">Annuler</button></div>
       <p id="copie-info" class="info" aria-live="polite"></p>
       <a class="info" id="export" href="/api/export.csv" download>Liste seule, pour Excel</a>
+    </section>
+    <section id="apropos"><h3>Boxspine <span id="version"></span></h3>
+      <a class="btn fort" id="nouvelle" href="https://github.com/Ruddy942/Boxspine/releases/latest" target="_blank" rel="noopener noreferrer" hidden></a>
+      <label class="coche"><input type="checkbox" id="nouveautes">Prévenir quand une nouvelle version sort</label>
+      <p class="info">Demandé à GitHub une fois par jour.</p>
+      <a class="info" id="probleme" target="_blank" rel="noopener noreferrer">Signaler un problème</a>
     </section>
   </div>
 </dialog>

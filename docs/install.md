@@ -32,7 +32,7 @@ After a few seconds, Boxspine opens in your browser, along with this small windo
 - **On your phone**, type the second address. The phone must be on the same Wi-Fi.
 - **To stop**, close the small window. **To start again**, double-click `Boxspine.exe`.
 - **Your collection** is stored on this PC, in `%LOCALAPPDATA%\Boxspine`. Paste this in the address bar of File Explorer to open it.
-- **To update**, close Boxspine, download the new file and replace the old one. Your collection stays.
+- **To update**: a red dot on the Settings button means a new version is out. Close Boxspine, download the new file and replace the old one. Your collection stays.
 - **To uninstall**, delete `Boxspine.exe`. To erase your collection too, delete its folder.
 
 Moving to a server later? Settings → **Backup** on the PC, then "Restore a backup" on the server.

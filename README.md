@@ -89,6 +89,11 @@ Boxspine only goes online to look things up:
 - **IGDB**: game details and covers.
 - **Wikipedia**: summaries.
 - **UPCitemdb**: barcodes and accessory photos.
+- **GitHub**: is there a new version? Once a day, can be turned off in Settings.
+
+## A problem, an idea?
+
+[Tell us here](https://github.com/Ruddy942/Boxspine/issues/new/choose), in English or French.
 
 ## Under the hood
 

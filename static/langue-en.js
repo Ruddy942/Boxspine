@@ -458,5 +458,19 @@ LANGUES.en = {
   "Roman visuel": "Visual novel",
   "Cartes et plateau": "Cards & board",
   "Flipper": "Pinball",
-  "Pointer-cliquer": "Point-and-click"
+  "Pointer-cliquer": "Point-and-click",
+  "Bienvenue dans Boxspine": "Welcome to Boxspine",
+  "C'est fait.": "Done.",
+  "Ton profil": "Your profile",
+  "Choisis ton nom et ton avatar.": "Pick your name and avatar.",
+  "Choisir": "Choose",
+  "Les jaquettes": "Covers",
+  "Une clé gratuite les ajoute toutes seules.": "A free key adds them automatically.",
+  "Activer": "Turn on",
+  "Tes jeux": "Your games",
+  "Un par un, ou avec ta liste Excel.": "One by one, or from your Excel list.",
+  "Télécharger la version {version}": "Download version {version}",
+  "Prévenir quand une nouvelle version sort": "Tell me when a new version comes out",
+  "Demandé à GitHub une fois par jour.": "Checked on GitHub once a day.",
+  "Signaler un problème": "Report a problem"
 };

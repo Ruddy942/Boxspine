@@ -1,0 +1,42 @@
+name: Problem / Problème
+description: Something doesn't work. / Quelque chose ne marche pas.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: In English or French. / En français ou en anglais.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: At the bottom of Settings. / En bas des Réglages.
+      placeholder: 1.2.0
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installed on / Installé sur
+      options:
+        - Windows (Boxspine.exe)
+        - Docker
+        - Without Docker / Sans Docker
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser / Appareil et navigateur
+      placeholder: Android phone, Chrome
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens? / Que se passe-t-il ?
+      description: What you did, what you expected, what you saw. / Ce que tu as fait, ce que tu attendais, ce que tu as vu.
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Screenshot or error message / Capture ou message d'erreur
+      description: Hide anything private, such as your IGDB key. / Cache ce qui est privé, comme ta clé IGDB.
