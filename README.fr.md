@@ -19,9 +19,9 @@ Un bouton transforme les jaquettes en étagère. Chaque tranche prend les couleu
 
 ## Chaque jeu a sa page
 
-Images, résumé, durée, ta note. Et ce qui compte pour un collectionneur : boîte, notice, état du disque, édition, prix payé. Vois les jeux qui te manquent dans une licence et ajoute-les à tes envies.
+Images, résumé, durée, ta note. Et ce qui compte pour un collectionneur : boîte, notice, état du disque, édition, prix payé. Il manque la notice ? Son icône passe en rouge. Vois les jeux qui te manquent dans une licence et ajoute-les à tes envies.
 
-![La page d'un jeu](docs/images/game.webp)
+![La page d'un jeu, et un jeu sans notice sur téléphone](docs/images/game.webp)
 
 ## Dans ta poche
 

@@ -19,9 +19,9 @@ One button turns the covers into a shelf. Every spine takes the colors of its co
 
 ## Every game has its page
 
-Artwork, summary, playtime, your rating. And what matters to a collector: box, manual, disc condition, edition, price paid. See which games you're missing in a series, and add them to your wishlist.
+Artwork, summary, playtime, your rating. And what matters to a collector: box, manual, disc condition, edition, price paid. A missing manual? Its icon turns red. See which games you're missing in a series, and add them to your wishlist.
 
-![The page of a game](docs/images/game.webp)
+![The page of a game, and one with a missing manual on a phone](docs/images/game.webp)
 
 ## In your pocket
 
