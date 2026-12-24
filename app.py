@@ -51,7 +51,7 @@ try:
 except ImportError:  # l'appli marche sans, la lecture sur photo est juste indisponible
     zxingcpp = None
 
-VERSION = "1.2.1"  # le numéro de l'étiquette git, sans le v
+VERSION = "1.2.2"  # le numéro de l'étiquette git, sans le v
 RELEASES = "https://api.github.com/repos/Ruddy942/Boxspine/releases/latest"
 DATA = Path(os.environ.get("DATA_DIR", "/data"))
 HOST = os.environ.get("HOST", "0.0.0.0")
@@ -754,7 +754,9 @@ def remove_file(name):
 
 def open_image(raw):
     try:
-        return ImageOps.exif_transpose(Image.open(io.BytesIO(raw), formats=("JPEG", "PNG", "WEBP")))
+        image = Image.open(io.BytesIO(raw), formats=("JPEG", "PNG", "WEBP"))
+        image.draft(None, (2400, 2400))  # une photo de 50 Mpx est lue déjà réduite : 4 fois moins de mémoire
+        return ImageOps.exif_transpose(image)
     except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
         raise Refus("Image illisible : utilise une photo JPEG, PNG ou WebP.") from None
 

@@ -14,7 +14,19 @@ Pour l'ouvrir à tout moment, mets-le sur une machine qui reste allumée : un se
 
 Déjà installé chez toi ? Vois comment [l'ouvrir hors de chez toi](#hors-de-chez-toi).
 
-Il faut environ 300 Mo d'espace, plus les images de tes jeux, et une machine 64 bits (Intel, AMD ou ARM).
+## Configuration conseillée
+
+Boxspine est léger : un Raspberry Pi ou un vieux PC suffit largement.
+
+| | Processeur | Mémoire | Disque |
+|---|---|---|---|
+| **Docker**, sur une machine que tu as déjà | rien à réserver | 256 Mo libres | 1 Go libre |
+| **Un conteneur rien que pour lui** (Proxmox, LXC) | 1 cœur | 512 Mo | 4 Go |
+| **Une machine virtuelle ou un VPS** | 1 cœur | 1 Go | 10 Go |
+
+- **Processeur** : 64 bits, Intel, AMD ou ARM.
+- **Mémoire** : environ 50 Mo la plupart du temps, jusqu'à 200 Mo quand il traite une très grosse photo.
+- **Disque** : environ 0,5 Mo par jeu avec sa jaquette, soit 250 Mo pour 500 jeux. Tes propres photos s'ajoutent.
 
 ## Sur un PC Windows
 
@@ -137,7 +149,7 @@ Après quelques secondes, l'état doit être `Up … (healthy)`. Tu peux [ouvrir
 
 ## Sans Docker
 
-Pour Debian 12, Ubuntu 24.04 ou plus récent (Python 3.11 au minimum). Sur Proxmox, crée un conteneur Debian et lance ces commandes dans sa console, sans `sudo`.
+Pour Debian 12, Ubuntu 24.04 ou plus récent (Python 3.11 au minimum). Sur Proxmox, crée un conteneur Debian (non privilégié, 1 cœur, 512 Mo de mémoire, 4 Go de disque) et lance ces commandes dans sa console, sans `sudo`.
 
 ```
 sudo apt update

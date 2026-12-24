@@ -14,7 +14,19 @@ To open it at any time, put it on a machine that stays on: a server, a NAS, a Ra
 
 Already installed at home? See how to [open it away from home](#away-from-home).
 
-You need about 300 MB of disk space, plus the images of your games, and a 64-bit machine (Intel, AMD or ARM).
+## Recommended specs
+
+Boxspine is light: a Raspberry Pi or an old PC is plenty.
+
+| | Processor | Memory | Disk |
+|---|---|---|---|
+| **Docker**, on a machine you already have | nothing to set aside | 256 MB free | 1 GB free |
+| **A container just for it** (Proxmox, LXC) | 1 core | 512 MB | 4 GB |
+| **A virtual machine or a VPS** | 1 core | 1 GB | 10 GB |
+
+- **Processor**: 64-bit, Intel, AMD or ARM.
+- **Memory**: about 50 MB most of the time, up to 200 MB while it handles a very large photo.
+- **Disk**: about 0.5 MB per game with its cover, so 250 MB for 500 games. Your own photos come on top.
 
 ## On a Windows PC
 
@@ -137,7 +149,7 @@ Run them from the folder: `cd ~/boxspine`
 
 ## Without Docker
 
-For Debian 12, Ubuntu 24.04 or later (Python 3.11 at least). On Proxmox, create a Debian container and run these in its console, without `sudo`.
+For Debian 12, Ubuntu 24.04 or later (Python 3.11 at least). On Proxmox, create a Debian container (unprivileged, 1 core, 512 MB of memory, 4 GB of disk) and run these in its console, without `sudo`.
 
 ```
 sudo apt update

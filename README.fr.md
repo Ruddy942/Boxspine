@@ -56,6 +56,8 @@ sudo docker compose up -d
 
 Ouvre ensuite `http://adresse-du-serveur:8090`.
 
+**Que faut-il comme machine ?** 1 cœur et 512 Mo de mémoire suffisent largement ([configuration conseillée](docs/install.fr.md#configuration-conseillée)).
+
 **Tu n'as jamais fait ça ?** Le [guide pas à pas](docs/install.fr.md) part de zéro : Windows, NAS, ligne de commande, sans Docker, ou sur un VPS.
 
 **Tu veux l'ouvrir de partout ?** [Installe-le sur un VPS](docs/install.fr.md#sur-un-vps), ou garde-le chez toi avec un [VPN personnel](docs/install.fr.md#hors-de-chez-toi).

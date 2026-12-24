@@ -56,6 +56,8 @@ sudo docker compose up -d
 
 Then open `http://your-server:8090`.
 
+**What does it need?** 1 core and 512 MB of memory are plenty ([recommended specs](docs/install.md#recommended-specs)).
+
 **Never done this before?** The [step-by-step guide](docs/install.md) starts from zero: Windows, NAS, command line, without Docker, or on a VPS.
 
 **Want to open it from anywhere?** [Install it on a VPS](docs/install.md#on-a-vps), or keep it at home and use a [personal VPN](docs/install.md#away-from-home).
