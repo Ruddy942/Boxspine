@@ -46,9 +46,25 @@ Un bouton transforme les jaquettes en étagère. Chaque tranche prend les couleu
 
 ## Installer
 
-**Sur un PC Windows :** télécharge [Boxspine.exe](https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe) et double-clique dessus. C'est tout ([détails](docs/install.fr.md#sur-un-pc-windows)).
+Boxspine marche avec ou sans Docker. Choisis selon ce que tu as :
 
-**Sur un serveur avec Docker :**
+| Tu as… | Comment l'installer |
+|---|---|
+| 🪟 **Un PC Windows** | Télécharge [Boxspine.exe](https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe) et double-clique dessus ([détails](docs/install.fr.md#sur-un-pc-windows)) |
+| 📦 **Proxmox (conteneur LXC)** | [Directement dans un conteneur, sans Docker](docs/install.fr.md#sans-docker) |
+| 🐧 **Linux : Debian, Ubuntu…** | [Sans Docker](docs/install.fr.md#sans-docker), ou [avec Docker](docs/install.fr.md#en-ligne-de-commande) |
+| 🐳 **Docker** | [Trois commandes](#avec-docker) |
+| 🗄️ **Un NAS : Synology, Portainer…** | [Un fichier à coller, sans ligne de commande](docs/install.fr.md#sans-ligne-de-commande) |
+| 🍓 **Un Raspberry Pi** (système 64 bits) | [Avec Docker](docs/install.fr.md#en-ligne-de-commande) |
+| ☁️ **Un serveur loué (VPS)** | [En HTTPS, ouvert de partout](docs/install.fr.md#sur-un-vps) |
+
+**Tu n'as jamais fait ça ?** Le [guide pas à pas](docs/install.fr.md) part de zéro.
+
+**Que faut-il comme machine ?** 1 cœur, 512 Mo de mémoire et 8 Go de disque suffisent largement, pour environ 13 000 jeux ([configuration conseillée](docs/install.fr.md#configuration-conseillée)).
+
+**Tu veux l'ouvrir hors de chez toi ?** Utilise un [VPN personnel](docs/install.fr.md#hors-de-chez-toi), ou installe-le sur un [VPS](docs/install.fr.md#sur-un-vps).
+
+### Avec Docker
 
 ```
 mkdir -p ~/boxspine && cd ~/boxspine
@@ -57,12 +73,6 @@ sudo docker compose up -d
 ```
 
 Ouvre ensuite `http://adresse-du-serveur:8090`.
-
-**Que faut-il comme machine ?** 1 cœur, 512 Mo de mémoire et 8 Go de disque suffisent largement, pour environ 13 000 jeux ([configuration conseillée](docs/install.fr.md#configuration-conseillée)).
-
-**Tu n'as jamais fait ça ?** Le [guide pas à pas](docs/install.fr.md) part de zéro : Windows, NAS, ligne de commande, sans Docker, ou sur un VPS.
-
-**Tu veux l'ouvrir de partout ?** [Installe-le sur un VPS](docs/install.fr.md#sur-un-vps), ou garde-le chez toi avec un [VPN personnel](docs/install.fr.md#hors-de-chez-toi).
 
 ## Jaquettes
 

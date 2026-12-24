@@ -46,9 +46,25 @@ One button turns the covers into a shelf. Every spine takes the colors of its co
 
 ## Install
 
-**On a Windows PC:** download [Boxspine.exe](https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe) and double-click it. That's all ([details](docs/install.md#on-a-windows-pc)).
+Boxspine runs with or without Docker. Pick what you have:
 
-**On a server with Docker:**
+| You have… | How to install it |
+|---|---|
+| 🪟 **A Windows PC** | Download [Boxspine.exe](https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe) and double-click it ([details](docs/install.md#on-a-windows-pc)) |
+| 📦 **Proxmox (LXC container)** | [Directly in a container, without Docker](docs/install.md#without-docker) |
+| 🐧 **Linux: Debian, Ubuntu…** | [Without Docker](docs/install.md#without-docker), or [with Docker](docs/install.md#with-the-command-line) |
+| 🐳 **Docker** | [Three commands](#with-docker) |
+| 🗄️ **A NAS: Synology, Portainer…** | [Paste one file, no command line](docs/install.md#without-the-command-line) |
+| 🍓 **A Raspberry Pi** (64-bit system) | [With Docker](docs/install.md#with-the-command-line) |
+| ☁️ **A rented server (VPS)** | [With HTTPS, opens from anywhere](docs/install.md#on-a-vps) |
+
+**Never done this before?** The [step-by-step guide](docs/install.md) starts from zero.
+
+**What does it need?** 1 core, 512 MB of memory and 8 GB of disk are plenty, for about 13,000 games ([recommended specs](docs/install.md#recommended-specs)).
+
+**Want to open it away from home?** Use a [personal VPN](docs/install.md#away-from-home), or install it on a [VPS](docs/install.md#on-a-vps).
+
+### With Docker
 
 ```
 mkdir -p ~/boxspine && cd ~/boxspine
@@ -57,12 +73,6 @@ sudo docker compose up -d
 ```
 
 Then open `http://your-server:8090`.
-
-**What does it need?** 1 core, 512 MB of memory and 8 GB of disk are plenty, for about 13,000 games ([recommended specs](docs/install.md#recommended-specs)).
-
-**Never done this before?** The [step-by-step guide](docs/install.md) starts from zero: Windows, NAS, command line, without Docker, or on a VPS.
-
-**Want to open it from anywhere?** [Install it on a VPS](docs/install.md#on-a-vps), or keep it at home and use a [personal VPN](docs/install.md#away-from-home).
 
 ## Covers
 
