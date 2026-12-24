@@ -1632,7 +1632,10 @@ if __name__ == "__main__":
     if sys.argv[1:2] in (["sans-mot-de-passe"], ["reset-password"]):
         with base() as con:
             done = con.execute("UPDATE profils SET mdp='' WHERE nom=?", (" ".join(sys.argv[2:]),)).rowcount
-        sys.exit("Mot de passe enlevé. / Password removed." if done else "Aucun profil de ce nom. / No profile with this name.")
+        if not done:
+            sys.exit("Aucun profil de ce nom. / No profile with this name.")
+        print("Mot de passe enlevé. / Password removed.")
+        sys.exit()
     threading.Thread(target=fill_durations, daemon=True).start()
     print(f"Boxspine: http://localhost:{PORT}", flush=True)
     ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()

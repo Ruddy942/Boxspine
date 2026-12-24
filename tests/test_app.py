@@ -322,7 +322,8 @@ class Tests(unittest.TestCase):
         import subprocess
         r = subprocess.run([sys.executable, str(Path(app.__file__)), "sans-mot-de-passe", "player", "1"], capture_output=True, text=True,
                            env={**os.environ, "PYTHONIOENCODING": "utf8"}, encoding="utf8")
-        self.assertIn("enlevé", r.stderr)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("enlevé", r.stdout)
         self.assertEqual(Navigateur()("GET", "/api/tout")[0], 200)
 
 
