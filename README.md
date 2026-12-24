@@ -1,42 +1,50 @@
 <p align="center"><img src="static/icone.svg" width="96" alt=""></p>
 <h1 align="center">Boxspine</h1>
-<p align="center">A self-hosted home for your physical video game collection.<br>English · <a href="README.fr.md">Français</a></p>
+<p align="center"><b>Your game shelf, always with you.</b><br>A self-hosted app for physical video game collectors.</p>
+<p align="center">English · <a href="README.fr.md">Français</a></p>
 
-![The collection, sorted by series](docs/images/collection.webp)
+![Boxspine on a computer and a phone](docs/images/hero.webp)
 
-## Features
+## Your shelf, spine by spine
 
-- **Games, consoles and accessories**, with cover art, for any platform.
-- **What you really own**: box, manual, disc condition, edition, price paid. Incomplete games get their own tab.
-- **A real shelf**: see your games as spines, sorted by series, year or rating.
-- **Do I have it?** Scan or type a barcode in the shop and find out.
-- **Progress**: to play, playing, finished or dropped, with ratings and statistics. Can't decide? Pick a random game.
-- **Series**: see which games you're missing, and add them to your wishlist.
-- **Loans**: remember who borrowed what.
-- **Import** an existing Excel or CSV list, export it whenever you want.
-- **Profiles**, each with its own collection and an optional password.
-- English and French, on computers and phones.
+Every game takes the colors of its cover and finds its place: by series, by year or by rating. Spot what's finished, what's waiting, and what you lent to a friend.
 
-<p align="center">
-  <img src="docs/images/shelf.webp" width="49%" alt="Shelf view">
-  <img src="docs/images/game.webp" width="49%" alt="Game page">
-</p>
-<p align="center">
-  <img src="docs/images/stats.webp" width="70%" alt="Statistics">
-  <img src="docs/images/phone.webp" width="20.2%" alt="On a phone">
-</p>
+![Close-up of the shelf](docs/images/shelf.webp)
+
+## Every game has its page
+
+Artwork, summary, playtime, your rating. And what matters to a collector: box, manual, disc condition, edition, price paid. See which games you're missing in a series, and add them to your wishlist.
+
+![The page of a game](docs/images/game.webp)
+
+## In your pocket
+
+**At the flea market:** type the title or scan the barcode, and know if you already have it. **On the couch:** let Boxspine pick tonight's game. **In December:** look back on your year.
+
+![Do I have it, random game and year in review, on a phone](docs/images/phones.webp)
+
+## And also
+
+- **Consoles and accessories**, with their photos.
+- **Loans**: who borrowed what, and since when.
+- **Import** your Excel or CSV list, export it whenever you want.
+- **Profiles** for the whole family, with an optional password.
+- **Themes and controller buttons**: PlayStation, Xbox, Nintendo, light, dark…
+- **English and French.**
 
 ## Install
 
-With Docker, download this repository, then run this in its folder:
+On a server with Docker:
 
 ```
-docker compose up -d
+mkdir -p ~/boxspine && cd ~/boxspine
+curl -fLO https://raw.githubusercontent.com/Ruddy942/Boxspine/main/compose.yaml
+sudo docker compose up -d
 ```
 
-Open `http://your-server:8090`. That's it.
+Then open `http://your-server:8090`.
 
-[Installation guide](docs/install.md): without Docker, updates, passwords, dashboard widget.
+**Never done this before?** The [step-by-step guide](docs/install.md) starts from zero: NAS, command line, or without Docker.
 
 ## Covers
 

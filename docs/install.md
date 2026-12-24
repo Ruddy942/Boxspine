@@ -1,45 +1,187 @@
 # Installing Boxspine
 
-## With Docker
+Boxspine runs on a machine that stays on at home (a server, a NAS, a Raspberry Pi, an old PC). You then open it in the browser of your computer or phone.
 
-In the Boxspine folder:
+| You have… | Follow |
+|---|---|
+| A NAS or a server with a web interface (Synology, Portainer…) | [Without the command line](#without-the-command-line) |
+| A Linux server, a Raspberry Pi, a virtual machine | [With the command line](#with-the-command-line) |
+| A Linux machine where you don't want Docker, or a Proxmox container | [Without Docker](#without-docker) |
+
+You need about 300 MB of disk space, plus the images of your games, and a 64-bit machine (Intel, AMD or ARM).
+
+## Without the command line
+
+For anything that can run a Docker "project" or "stack".
+
+1. Open the Docker app of your NAS:
+   - **Synology**: Container Manager → Project → Create.
+   - **Portainer**: Stacks → Add stack.
+2. Name it `boxspine`.
+3. Paste this in the editor:
+
+   ```yaml
+   services:
+     boxspine:
+       image: ghcr.io/ruddy942/boxspine:latest
+       container_name: boxspine
+       ports:
+         - "8090:8090"
+       volumes:
+         - boxspine:/data
+       restart: unless-stopped
+
+   volumes:
+     boxspine:
+       name: boxspine
+   ```
+
+4. Start it, then [open Boxspine](#open-boxspine).
+
+## With the command line
+
+Copy the commands one by one. If you are logged in as `root`, leave out `sudo`.
+
+### 1. Connect to the server
+
+From your computer, open a terminal (on Windows: Start menu → **PowerShell**), and type, with your own user name and the address of the server:
 
 ```
-docker compose up -d
+ssh user@192.168.1.50
 ```
 
-The app is at `http://your-server:8090`. To use another port, change the first `8090` in `compose.yaml`.
+Type `yes` the first time, then your password. Nothing shows while you type it: that's normal.
 
-Everything (games, images, profiles) is kept in the `boxspine` volume. It stays in place when the container is updated or removed.
+### 2. Install Docker
 
-**Updating**: get the new version, then
+Check whether it's already there:
 
 ```
-docker compose up -d --build
+docker compose version
 ```
+
+If a version number appears, go to step 3. Otherwise, on Debian, Ubuntu or Raspberry Pi OS:
+
+```
+curl -fsSL https://get.docker.com | sudo sh
+```
+
+This is Docker's official script. It takes a few minutes.
+
+### 3. Download Boxspine's settings
+
+This creates a `boxspine` folder with one small file in it, `compose.yaml`:
+
+```
+mkdir -p ~/boxspine && cd ~/boxspine
+curl -fLO https://raw.githubusercontent.com/Ruddy942/Boxspine/main/compose.yaml
+```
+
+### 4. Start it
+
+```
+sudo docker compose up -d
+```
+
+Docker downloads Boxspine and starts it. It will also start by itself when the server restarts.
+
+### 5. Check
+
+```
+sudo docker ps --filter name=boxspine
+```
+
+After a few seconds, the status should be `Up … (healthy)`. You can now [open Boxspine](#open-boxspine).
+
+### Everyday commands
+
+Run them from the folder: `cd ~/boxspine`
+
+| To… | Command |
+|---|---|
+| Update | `sudo docker compose pull && sudo docker compose up -d` |
+| Stop | `sudo docker compose stop` |
+| Start again | `sudo docker compose start` |
+| See what's going on | `sudo docker compose logs --tail 50` |
+| Uninstall, keeping your collection | `sudo docker compose down` |
+| Uninstall and **erase your collection** | `sudo docker compose down --volumes` |
 
 ## Without Docker
 
-You need Python 3.11 or later.
+For Debian 12, Ubuntu 24.04 or later (Python 3.11 at least). On Proxmox, create a Debian container and run these in its console, without `sudo`.
 
 ```
-pip install -r requirements.txt
-DATA_DIR=./data PORT=8090 python3 app.py
+sudo apt update
+sudo apt install -y git python3-venv
+sudo git clone https://github.com/Ruddy942/Boxspine.git /opt/boxspine
+sudo python3 -m venv /opt/boxspine/venv
+sudo /opt/boxspine/venv/bin/pip install -r /opt/boxspine/requirements.txt
+sudo useradd --system --no-create-home boxspine
+sudo cp /opt/boxspine/boxspine.service /etc/systemd/system/
+sudo systemctl enable --now boxspine
 ```
 
-`boxspine.service` is a sample systemd service (app in `/opt/boxspine`, data in `/var/lib/boxspine`).
+Check that it answers `active`:
+
+```
+systemctl is-active boxspine
+```
+
+Your collection is in `/var/lib/boxspine`.
+
+**Update:**
+
+```
+sudo git -C /opt/boxspine pull
+sudo /opt/boxspine/venv/bin/pip install -r /opt/boxspine/requirements.txt
+sudo systemctl restart boxspine
+```
+
+## Open Boxspine
+
+In the browser of any device on the same network, type the address of the server followed by `:8090`, for example:
+
+```
+http://192.168.1.50:8090
+```
+
+Don't know the address? Type `hostname -I` on the server: it's the first number.
+
+**On a phone**, open the same address, then "Add to Home screen" in the browser menu: Boxspine gets its own icon, like an app.
+
+**For the covers**, go to Settings → **Online covers** and follow the steps to get a free key. You can also start without it.
+
+## If something goes wrong
+
+- **The page doesn't open.** Check that the address starts with `http://` (not `https://`) and ends with `:8090`, and that your device is on the same network. If the server has a firewall: `sudo ufw allow 8090/tcp`.
+- **"port is already allocated".** Another app uses port 8090. In `compose.yaml`, change `"8090:8090"` to `"8091:8090"`, start it again, and open `:8091`.
+- **"permission denied" with Docker.** Add `sudo` in front of the command.
+
+## Back up
+
+Settings → **Backup** saves the whole collection, images included, to one file. "Restore a backup" puts it back, even on another machine.
+
+To do it from the command line (for a profile without a password):
+
+```
+curl -fo boxspine.zip http://localhost:8090/api/copie.zip
+```
 
 ## Profiles and passwords
 
-Each profile has its own collection, settings and avatar. The password is optional. With a single profile and no password, the app opens directly.
+Each profile has its own collection, settings and avatar. The password is optional. With a single profile and no password, the app opens directly. The IGDB key and the list of consoles are shared by all profiles.
 
-Forgotten password:
+Forgotten password, with Docker:
 
 ```
-docker exec boxspine python app.py reset-password "Profile name"
+sudo docker exec boxspine python app.py reset-password "Profile name"
 ```
 
-The IGDB key and the list of consoles are shared by all profiles.
+Without Docker:
+
+```
+sudo -u boxspine env DATA_DIR=/var/lib/boxspine /opt/boxspine/venv/bin/python /opt/boxspine/app.py reset-password "Profile name"
+```
 
 Boxspine is made for a home network. Before opening it to the Internet, set a password on every profile and put it behind an HTTPS proxy.
 
@@ -50,7 +192,7 @@ Boxspine is made for a home network. Before opening it to the Internet, set a pa
 ```yaml
 widget:
   type: customapi
-  url: http://your-server:8090/api/stats
+  url: http://192.168.1.50:8090/api/stats
   mappings:
     - field: jeux
       label: Games

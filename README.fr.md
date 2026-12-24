@@ -1,42 +1,50 @@
 <p align="center"><img src="static/icone.svg" width="96" alt=""></p>
 <h1 align="center">Boxspine</h1>
-<p align="center">Ta collection de jeux vidéo physiques, hébergée chez toi.<br><a href="README.md">English</a> · Français</p>
+<p align="center"><b>Ton étagère de jeux, toujours avec toi.</b><br>L'appli des collectionneurs de jeux vidéo physiques, hébergée chez toi.</p>
+<p align="center"><a href="README.md">English</a> · Français</p>
 
-![La collection, triée par licence](docs/images/collection.webp)
+![Boxspine sur ordinateur et téléphone](docs/images/hero.webp)
 
-## Ce que fait Boxspine
+## Ton étagère, tranche par tranche
 
-- **Jeux, consoles et accessoires**, avec les jaquettes, pour toutes les plateformes.
-- **Ce que tu possèdes vraiment** : boîte, notice, état du disque, édition, prix payé. Les jeux incomplets ont leur onglet.
-- **Une vraie étagère** : tes jeux vus par la tranche, triés par licence, année ou note.
-- **Je l'ai déjà ?** Scanne ou tape un code-barres en magasin pour le savoir.
-- **Avancement** : à faire, en cours, fini ou abandonné, avec notes et statistiques. Pas d'idée ? Un jeu est tiré au hasard.
-- **Licences** : vois les jeux qui te manquent et ajoute-les à tes envies.
-- **Prêts** : retrouve qui t'a emprunté quoi.
-- **Import** d'une liste Excel ou CSV, export quand tu veux.
-- **Profils**, chacun avec sa collection et un mot de passe facultatif.
-- En français et en anglais, sur ordinateur et téléphone.
+Chaque jeu prend les couleurs de sa jaquette et trouve sa place : par licence, par année ou par note. Repère ce qui est fini, ce qui attend et ce que tu as prêté.
 
-<p align="center">
-  <img src="docs/images/shelf.webp" width="49%" alt="Vue étagère">
-  <img src="docs/images/game.webp" width="49%" alt="Fiche d'un jeu">
-</p>
-<p align="center">
-  <img src="docs/images/stats.webp" width="70%" alt="Statistiques">
-  <img src="docs/images/phone.webp" width="20.2%" alt="Sur téléphone">
-</p>
+![Gros plan sur l'étagère](docs/images/shelf.webp)
+
+## Chaque jeu a sa page
+
+Images, résumé, durée, ta note. Et ce qui compte pour un collectionneur : boîte, notice, état du disque, édition, prix payé. Vois les jeux qui te manquent dans une licence et ajoute-les à tes envies.
+
+![La page d'un jeu](docs/images/game.webp)
+
+## Dans ta poche
+
+**En brocante :** tape le titre ou scanne le code-barres, et sache si tu l'as déjà. **Sur le canapé :** laisse Boxspine choisir le jeu de ce soir. **En décembre :** revois ton année.
+
+![Je l'ai déjà, jeu au hasard et bilan de l'année, sur téléphone](docs/images/phones.webp)
+
+## Et aussi
+
+- **Consoles et accessoires**, avec leurs photos.
+- **Prêts** : qui a emprunté quoi, et depuis quand.
+- **Import** de ta liste Excel ou CSV, export quand tu veux.
+- **Profils** pour toute la famille, avec un mot de passe facultatif.
+- **Thèmes et boutons de manette** : PlayStation, Xbox, Nintendo, clair, sombre…
+- **Français et anglais.**
 
 ## Installer
 
-Avec Docker, télécharge ce dépôt, puis lance dans son dossier :
+Sur un serveur avec Docker :
 
 ```
-docker compose up -d
+mkdir -p ~/boxspine && cd ~/boxspine
+curl -fLO https://raw.githubusercontent.com/Ruddy942/Boxspine/main/compose.yaml
+sudo docker compose up -d
 ```
 
-Ouvre `http://adresse-du-serveur:8090`. C'est tout.
+Ouvre ensuite `http://adresse-du-serveur:8090`.
 
-[Guide d'installation](docs/install.fr.md) : sans Docker, mises à jour, mots de passe, tableau de bord.
+**Tu n'as jamais fait ça ?** Le [guide pas à pas](docs/install.fr.md) part de zéro : NAS, ligne de commande, ou sans Docker.
 
 ## Jaquettes
 

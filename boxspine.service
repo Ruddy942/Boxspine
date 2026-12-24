@@ -1,12 +1,12 @@
 [Unit]
-Description=Boxspine (collection de jeux)
+Description=Boxspine (game collection)
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 User=boxspine
-Environment=DATA_DIR=/var/lib/boxspine PORT=80 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
-ExecStart=/usr/bin/python3 /opt/boxspine/app.py
+Environment=DATA_DIR=/var/lib/boxspine PORT=8090 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ExecStart=/opt/boxspine/venv/bin/python /opt/boxspine/app.py
 StateDirectory=boxspine
 StateDirectoryMode=0700
 UMask=0077
