@@ -56,7 +56,7 @@ sudo docker compose up -d
 
 Then open `http://your-server:8090`.
 
-**What does it need?** 1 core and 512 MB of memory are plenty ([recommended specs](docs/install.md#recommended-specs)).
+**What does it need?** 1 core, 512 MB of memory and 8 GB of disk are plenty, for about 13,000 games ([recommended specs](docs/install.md#recommended-specs)).
 
 **Never done this before?** The [step-by-step guide](docs/install.md) starts from zero: Windows, NAS, command line, without Docker, or on a VPS.
 

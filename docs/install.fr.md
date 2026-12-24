@@ -18,15 +18,36 @@ Déjà installé chez toi ? Vois comment [l'ouvrir hors de chez toi](#hors-de-ch
 
 Boxspine est léger : un Raspberry Pi ou un vieux PC suffit largement.
 
-| | Processeur | Mémoire | Disque |
-|---|---|---|---|
-| **Docker**, sur une machine que tu as déjà | rien à réserver | 256 Mo libres | 1 Go libre |
-| **Un conteneur rien que pour lui** (Proxmox, LXC) | 1 cœur | 512 Mo | 4 Go |
-| **Une machine virtuelle ou un VPS** | 1 cœur | 1 Go | 10 Go |
+### Dans son propre conteneur (Proxmox, LXC)
 
-- **Processeur** : 64 bits, Intel, AMD ou ARM.
-- **Mémoire** : environ 50 Mo la plupart du temps, jusqu'à 200 Mo quand il traite une très grosse photo.
-- **Disque** : environ 0,5 Mo par jeu avec sa jaquette, soit 250 Mo pour 500 jeux. Tes propres photos s'ajoutent.
+| | Ce qu'il consomme vraiment | Conseillé |
+|---|---|---|
+| **Processeur** | presque rien | 1 cœur |
+| **Mémoire** | 40 Mo, jusqu'à 200 Mo quand il traite une très grosse photo | 512 Mo |
+| **Disque** | 1 Go, avec le système et 300 jeux | 8 Go |
+
+Mesuré sur un conteneur Debian avec 300 jeux, jaquettes et captures d'écran comprises.
+
+**Ça représente combien de jeux ?** Un jeu prend environ 0,5 Mo :
+
+| Disque du conteneur | Jeux |
+|---|---|
+| 2 Go | environ 2 000 |
+| 4 Go | environ 6 000 |
+| 8 Go | environ 13 000 |
+
+### Avec Docker, sur une machine que tu as déjà
+
+Rien à réserver : Boxspine partage la machine avec le reste. Vérifie juste qu'il y a la place :
+
+- **Mémoire** : 256 Mo libres. C'est moins que pour un conteneur, car le système tourne déjà.
+- **Disque** : 1 Go libre, assez pour Boxspine et environ 1 000 jeux.
+
+### Sur une machine virtuelle ou un VPS
+
+1 cœur, 1 Go de mémoire et 10 Go de disque, car il y a aussi tout un système et Docker à faire tourner. Les plus petites offres suffisent.
+
+Dans tous les cas, il faut un processeur 64 bits : Intel, AMD ou ARM.
 
 ## Sur un PC Windows
 
@@ -149,7 +170,7 @@ Après quelques secondes, l'état doit être `Up … (healthy)`. Tu peux [ouvrir
 
 ## Sans Docker
 
-Pour Debian 12, Ubuntu 24.04 ou plus récent (Python 3.11 au minimum). Sur Proxmox, crée un conteneur Debian (non privilégié, 1 cœur, 512 Mo de mémoire, 4 Go de disque) et lance ces commandes dans sa console, sans `sudo`.
+Pour Debian 12, Ubuntu 24.04 ou plus récent (Python 3.11 au minimum). Sur Proxmox, crée un conteneur Debian (non privilégié, 1 cœur, 512 Mo de mémoire, 8 Go de disque) et lance ces commandes dans sa console, sans `sudo`.
 
 ```
 sudo apt update

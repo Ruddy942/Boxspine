@@ -18,15 +18,36 @@ Already installed at home? See how to [open it away from home](#away-from-home).
 
 Boxspine is light: a Raspberry Pi or an old PC is plenty.
 
-| | Processor | Memory | Disk |
-|---|---|---|---|
-| **Docker**, on a machine you already have | nothing to set aside | 256 MB free | 1 GB free |
-| **A container just for it** (Proxmox, LXC) | 1 core | 512 MB | 4 GB |
-| **A virtual machine or a VPS** | 1 core | 1 GB | 10 GB |
+### In its own container (Proxmox, LXC)
 
-- **Processor**: 64-bit, Intel, AMD or ARM.
-- **Memory**: about 50 MB most of the time, up to 200 MB while it handles a very large photo.
-- **Disk**: about 0.5 MB per game with its cover, so 250 MB for 500 games. Your own photos come on top.
+| | What it really uses | Recommended |
+|---|---|---|
+| **Processor** | almost nothing | 1 core |
+| **Memory** | 40 MB, up to 200 MB while it handles a very large photo | 512 MB |
+| **Disk** | 1 GB, with the system and 300 games | 8 GB |
+
+Measured on a Debian container with 300 games, covers and screenshots included.
+
+**How many games does that hold?** A game takes about 0.5 MB:
+
+| Container disk | Games |
+|---|---|
+| 2 GB | about 2,000 |
+| 4 GB | about 6,000 |
+| 8 GB | about 13,000 |
+
+### With Docker, on a machine you already have
+
+Nothing to set aside: Boxspine shares the machine with everything else. Just make sure there is room:
+
+- **Memory**: 256 MB free. It's less than for a container because the system is already running.
+- **Disk**: 1 GB free, enough for Boxspine and about 1,000 games.
+
+### On a virtual machine or a VPS
+
+1 core, 1 GB of memory and 10 GB of disk, because it also runs a whole system and Docker. The smallest offers are enough.
+
+In every case, the processor must be 64-bit: Intel, AMD or ARM.
 
 ## On a Windows PC
 
@@ -149,7 +170,7 @@ Run them from the folder: `cd ~/boxspine`
 
 ## Without Docker
 
-For Debian 12, Ubuntu 24.04 or later (Python 3.11 at least). On Proxmox, create a Debian container (unprivileged, 1 core, 512 MB of memory, 4 GB of disk) and run these in its console, without `sudo`.
+For Debian 12, Ubuntu 24.04 or later (Python 3.11 at least). On Proxmox, create a Debian container (unprivileged, 1 core, 512 MB of memory, 8 GB of disk) and run these in its console, without `sudo`.
 
 ```
 sudo apt update
