@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1c20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Boxspine">
+<title>Boxspine</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="manifest" href="app.webmanifest">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="haut">
+  <h1><img src="icone.svg" alt="" width="34" height="34">Boxspine</h1>
+  <label class="cherche"><span class="cache">Rechercher</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 20 20"/></svg>
+    <input id="q" type="search" placeholder="Rechercher dans ma collection" autocomplete="off"></label>
+  <div class="actions">
+    <button id="btn-code" class="btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M17.500 6v12M20.500 6v12"/></svg>Code-barres</button>
+    <button id="btn-ajout" class="btn fort"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter</button>
+    <button id="btn-reglages" class="btn rond" aria-label="Réglages" title="Réglages"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M16 4.500v5M8 14.500v5"/></svg></button>
+    <button id="btn-profil" class="btn rond" aria-label="Mon profil" title="Mon profil"></button>
+  </div>
+</header>
+
+<nav class="onglets" id="onglets" aria-label="Listes"></nav>
+
+<main id="liste">
+  <div class="filtres"><div class="familles" id="familles" role="group" aria-label="Filtrer par famille de consoles"></div><div class="familles" id="formats" role="group" aria-label="Filtrer par format"></div><select id="genre" aria-label="Filtrer par genre"></select><span id="precis"></span></div>
+  <div class="rayons" id="rayons" role="group" aria-label="Filtrer par console"></div>
+  <div class="barre">
+    <p id="bilan" class="bilan" aria-live="polite"></p>
+    <div class="etapes" id="filtre-avancement" role="group" aria-label="Filtrer par avancement"></div>
+    <div class="tris">
+      <button type="button" id="hasard" class="btn" aria-label="Tirer un jeu à faire au hasard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01"/></svg><span>Au hasard</span></button>
+      <select id="tri" aria-label="Trier">
+        <option value="titre">Titre</option><option value="licence" selected>Licence</option><option value="annee">Année de sortie</option>
+        <option value="recent">Date d'ajout</option><option value="duree">Durée</option><option value="note">Note</option>
+      </select>
+      <button type="button" id="affichage" class="btn rond"></button>
+      <button type="button" id="sens" class="btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M3.500 15.500 7 19l3.500-3.500M14 7h7M14 12h5M14 17h3"/></svg><span></span></button>
+    </div>
+  </div>
+  <div id="grille" class="grille"></div>
+  <div id="vide" class="vide" hidden></div>
+</main>
+<article id="page" class="page" hidden></article>
+
+<dialog id="fiche" aria-labelledby="fiche-titre">
+  <form id="form" novalidate>
+    <div class="tete"><h2 id="fiche-titre">Ajouter</h2><button type="button" class="btn discret rond" data-fermer aria-label="Fermer" title="Fermer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="corps">
+      <div class="choix" id="types" role="radiogroup" aria-label="Type">
+        <label><input type="radio" name="type" value="jeu" checked><span>Jeu</span></label>
+        <label><input type="radio" name="type" value="console"><span>Console</span></label>
+        <label><input type="radio" name="type" value="accessoire"><span>Accessoire</span></label>
+      </div>
+      <div class="deux">
+        <div class="col-jaquette">
+          <div id="apercu" class="apercu"></div>
+          <label class="btn petit">Photo ou image<input id="photo" class="cache" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <button type="button" id="sans-jaquette" class="btn petit discret" hidden>Retirer l'image</button>
+        </div>
+        <div class="champs">
+          <div class="large zone-titre"><label>Titre<input name="titre" required maxlength="200" autocomplete="off" aria-controls="resultats"></label>
+            <div id="resultats" class="resultats" aria-live="polite"></div></div>
+          <label class="large">Console<select name="console_id" required></select></label>
+          <button type="button" id="chercher" class="btn large"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 20 20"/></svg><span>Chercher la jaquette</span></button>
+          <p id="sans-igdb" class="info large" hidden>Active les jaquettes en ligne dans les Réglages pour trouver tes jeux plus vite.</p>
+        </div>
+      </div>
+
+      <fieldset data-jeu><legend>Ma partie</legend>
+        <div class="manette">
+          <label class="a_faire"><input type="radio" name="avancement" value="a_faire"><span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3z"/></svg></i>À faire</span></label>
+          <label class="en_cours"><input type="radio" name="avancement" value="en_cours"><span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.500 14 13H2z"/></svg></i>En cours</span></label>
+          <label class="fini"><input type="radio" name="avancement" value="fini"><span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.500a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11z"/></svg></i>Fini</span></label>
+          <label class="abandonne"><input type="radio" name="avancement" value="abandonne"><span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></i>Abandonné</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset data-materiel><legend>J'en ai</legend>
+        <div class="nombre"><button type="button" class="btn rond" data-pas="-1" aria-label="Un de moins">−</button><input name="quantite" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Nombre"><button type="button" class="btn rond" data-pas="1" aria-label="Un de plus">+</button></div>
+      </fieldset>
+
+      <fieldset data-physique><legend>Contenu</legend>
+        <div class="choix">
+          <label><input type="checkbox" name="boite"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Boîte</span></label>
+          <label><input type="checkbox" name="notice"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Notice</span></label>
+          <label class="hs"><input type="checkbox" name="hs"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg><b></b></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset><legend>Ranger dans</legend>
+        <div class="choix"><label><input type="radio" name="liste" value="collection"><span>Ma collection</span></label><label><input type="radio" name="liste" value="envie"><span>Mes envies</span></label></div>
+      </fieldset>
+
+      <details id="options"><summary class="btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg>Plus d'options</summary>
+        <div class="champs">
+          <label>Prêté à<input name="prete_a" maxlength="80" placeholder="Personne" autocomplete="off"></label>
+          <label>Prêté le<input name="prete_le" type="date"></label>
+          <label data-jeu>Ma note sur 10<select name="note"></select></label>
+          <label>État<select name="etat"><option value="">Non précisé</option><option value="neuf">Neuf</option><option value="tres_bon">Très bon</option><option value="bon">Bon</option><option value="moyen">Moyen</option><option value="abime">Abîmé</option></select></label>
+          <label><span id="prix-nom">Prix payé</span><input name="prix" inputmode="decimal" autocomplete="off"></label>
+          <label>Acheté le<input name="date_achat" type="date"></label>
+          <label data-jeu>Durée (heures)<input name="duree" inputmode="decimal" maxlength="6" placeholder="Automatique" autocomplete="off"></label>
+          <label data-jeu>Fini le<input name="fini_le" type="date"></label>
+          <label data-jeu>Format<select name="format"><option value="physique">Physique</option><option value="numerique">Numérique</option></select></label>
+          <label>Édition<input name="edition" maxlength="100" placeholder="Standard, Collector…" autocomplete="off"></label>
+          <label>Code-barres<input name="code_barres" inputmode="numeric" maxlength="20" autocomplete="off"></label>
+          <label data-jeu>Licence<input name="licence" maxlength="80" placeholder="Automatique" autocomplete="off"></label>
+          <label>Année de sortie<input name="annee" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+          <label data-jeu>Genre<input name="genre" maxlength="200" autocomplete="off"></label>
+          <label data-jeu>Développeur<input name="developpeur" maxlength="150" autocomplete="off"></label>
+          <label data-jeu>Éditeur<input name="editeur" maxlength="150" autocomplete="off"></label>
+          <label class="large">Notes<textarea name="notes" rows="3" maxlength="5000"></textarea></label>
+        </div>
+      </details>
+    </div>
+    <div class="pied">
+      <button type="button" id="supprimer" class="btn danger" hidden>Supprimer</button>
+      <p id="form-erreur" class="erreur" role="alert"></p>
+      <button type="submit" class="btn fort">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="code" aria-labelledby="code-titre">
+  <div class="tete"><h2 id="code-titre">Je l'ai déjà ?</h2><button type="button" class="btn discret rond" data-fermer aria-label="Fermer" title="Fermer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <form id="form-code" class="corps">
+    <label class="btn fort bloc" id="bloc-photo">Prendre le code en photo<input id="photo-code" class="cache" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"></label>
+    <label>Ou tape le code ou le titre<input id="saisie-code" maxlength="200" autocomplete="off"></label>
+    <button class="btn bloc">Vérifier</button>
+    <p id="code-info" class="info" aria-live="polite"></p>
+  </form>
+  <div id="verdict" class="corps" aria-live="polite" hidden></div>
+</dialog>
+
+<dialog id="reglages" aria-labelledby="reglages-titre">
+  <div class="tete"><h2 id="reglages-titre">Réglages</h2><button type="button" class="btn discret rond" data-fermer aria-label="Fermer" title="Fermer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="corps">
+    <section id="apparence"><h3>Apparence</h3>
+      <div class="themes" role="radiogroup" aria-label="Thème">
+        <label><input type="radio" name="theme" value="sombre"><span data-theme="sombre"><b><i></i><i></i><i></i></b>Sombre</span></label>
+        <label><input type="radio" name="theme" value="noir"><span data-theme="noir"><b><i></i><i></i><i></i></b>Noir</span></label>
+        <label><input type="radio" name="theme" value="clair"><span data-theme="clair"><b><i></i><i></i><i></i></b>Clair</span></label>
+        <label><input type="radio" name="theme" value="playstation"><span data-theme="playstation"><b><i></i><i></i><i></i></b>PlayStation</span></label>
+        <label><input type="radio" name="theme" value="xbox"><span data-theme="xbox"><b><i></i><i></i><i></i></b>Xbox</span></label>
+        <label><input type="radio" name="theme" value="nintendo"><span data-theme="nintendo"><b><i></i><i></i><i></i></b>Nintendo</span></label>
+      </div>
+      <h4 id="boutons-titre">Boutons d'avancement</h4>
+      <div class="styles" role="radiogroup" aria-labelledby="boutons-titre">
+        <label><input type="radio" name="boutons" value="neutre"><span><b></b>Symboles</span></label>
+        <label><input type="radio" name="boutons" value="auto"><span><b></b>Selon la console</span></label>
+        <label><input type="radio" name="boutons" value="playstation"><span><b></b>PlayStation</span></label>
+        <label><input type="radio" name="boutons" value="xbox"><span><b></b>Xbox</span></label>
+        <label><input type="radio" name="boutons" value="nintendo"><span><b></b>Nintendo</span></label>
+      </div>
+      <h4 id="langue-titre">Langue</h4>
+      <div class="choix" role="radiogroup" aria-labelledby="langue-titre">
+        <label><input type="radio" name="langue" value="fr"><span lang="fr">Français</span></label>
+        <label><input type="radio" name="langue" value="en"><span lang="en">English</span></label>
+      </div>
+      <h4 id="monnaie-titre">Monnaie</h4>
+      <select name="monnaie" aria-labelledby="monnaie-titre">
+        <option value="EUR">Euro (€)</option><option value="USD">Dollar américain ($)</option><option value="GBP">Livre sterling (£)</option>
+        <option value="CAD">Dollar canadien ($)</option><option value="AUD">Dollar australien ($)</option><option value="CHF">Franc suisse</option><option value="JPY">Yen (¥)</option>
+      </select>
+    </section>
+    <section><h3>Jaquettes en ligne</h3>
+      <p id="igdb-etat" class="info"></p>
+      <div id="igdb-aide">
+        <ol>
+          <li>Connecte-toi sur <a href="https://dev.twitch.tv/console/apps/create" target="_blank" rel="noopener noreferrer">dev.twitch.tv</a> (la double authentification doit être activée).</li>
+          <li>Nom : ce que tu veux. URL de redirection : <code>http://localhost</code>. Catégorie : Application Integration. Type : Confidentiel.</li>
+          <li>Ouvre l'application créée, copie l'identifiant client, puis clique sur « Nouveau secret ».</li>
+        </ol>
+        <form id="form-igdb">
+          <label>Identifiant client<input name="id" autocomplete="off" spellcheck="false"></label>
+          <label>Secret client<input name="secret" type="password" autocomplete="off"></label>
+          <button class="btn fort">Vérifier et enregistrer</button>
+        </form>
+      </div>
+      <div id="igdb-actions" hidden>
+        <button type="button" id="completer" class="btn">Compléter les jaquettes manquantes</button>
+        <button type="button" id="oublier" class="btn discret">Retirer la clé</button>
+      </div>
+      <p id="igdb-info" class="info" aria-live="polite"></p>
+    </section>
+    <section><h3>Consoles</h3>
+      <p class="info">Ajoute celles qui manquent dans la liste.</p>
+      <form id="form-console" class="ligne"><label class="etire"><span class="cache">Nom de la console</span><input name="nom" maxlength="60" placeholder="Neo Geo, Atari 2600…" autocomplete="off"></label><button class="btn">Ajouter</button></form>
+      <ul id="consoles-perso"></ul>
+      <p id="console-info" class="erreur" role="alert"></p>
+    </section>
+    <section><h3>Importer une liste</h3>
+      <p class="info">Un tableau Excel ou CSV : une ligne par jeu, avec une colonne « Titre » et une colonne « Console ».</p>
+      <label class="btn">Choisir un fichier<input class="cache" type="file" data-liste accept=".xlsx,.csv,.txt,.tsv,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+      <a class="info" id="modele" href="/modele-boxspine.csv" download>Télécharger un modèle</a>
+      <p id="liste-info" class="erreur" role="alert"></p>
+    </section>
+    <section><h3>Copie de ma collection</h3>
+      <p class="info">Fiches et images dans un seul fichier.</p>
+      <div class="choix"><a class="btn" href="/api/copie.zip" download>Télécharger la copie</a>
+        <label class="btn discret">Remettre une copie<input id="copie" class="cache" type="file" accept=".zip,application/zip"></label></div>
+      <div id="copie-accord" hidden><p></p><button type="button" class="btn danger" id="copie-oui">Remplacer ma collection</button><button type="button" class="btn discret" id="copie-non">Annuler</button></div>
+      <p id="copie-info" class="info" aria-live="polite"></p>
+      <a class="info" id="export" href="/api/export.csv" download>Liste seule, pour Excel</a>
+    </section>
+  </div>
+</dialog>
+<dialog id="profil" aria-labelledby="profil-titre">
+  <div class="tete"><h2 id="profil-titre">Mon profil</h2><button type="button" class="btn discret rond" data-fermer aria-label="Fermer" title="Fermer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="corps">
+    <section>
+      <div class="moi"><span id="profil-avatar"></span>
+        <form id="form-nom" class="ligne"><label class="etire">Nom<input name="nom" maxlength="30" autocomplete="off" required></label><button class="btn">Enregistrer</button></form></div>
+      <div id="profil-choix" class="avatars"></div>
+      <label class="btn">Choisir une photo<input id="profil-photo" class="cache" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <p id="profil-info" class="info" aria-live="polite"></p>
+    </section>
+    <section><h3>Mot de passe</h3>
+      <p id="mdp-etat" class="info"></p>
+      <form id="form-mdp">
+        <label id="mdp-ancien">Mot de passe actuel<input name="ancien" type="password" autocomplete="current-password"></label>
+        <label>Nouveau mot de passe<input name="nouveau" type="password" minlength="4" maxlength="200" autocomplete="new-password"></label>
+        <label>Encore une fois<input name="encore" type="password" maxlength="200" autocomplete="new-password"></label>
+        <div class="choix"><button class="btn" id="mdp-ok"></button><button type="button" class="btn discret" id="mdp-enlever">Enlever le mot de passe</button></div>
+      </form>
+      <p id="mdp-info" class="info" aria-live="polite"></p>
+    </section>
+    <section><h3>Profils</h3>
+      <p class="info">Chacun a sa collection et ses réglages.</p>
+      <div class="choix"><button type="button" class="btn" id="profil-ajouter">Ajouter un profil</button><button type="button" class="btn" id="profil-changer"></button></div>
+      <button type="button" class="btn danger" id="profil-supprimer">Supprimer ce profil</button>
+      <form id="supprimer-accord" hidden><p></p><label id="supprimer-mdp">Mot de passe<input name="mdp" type="password" autocomplete="current-password"></label>
+        <div class="choix"><button class="btn danger">Supprimer pour toujours</button><button type="button" class="btn discret" id="supprimer-non">Annuler</button></div></form>
+      <p id="supprimer-info" class="erreur" role="alert"></p>
+    </section>
+  </div>
+</dialog>
+<dialog id="ajout-profil" aria-labelledby="ajout-profil-titre">
+  <div class="tete"><h2 id="ajout-profil-titre">Nouveau profil</h2><button type="button" class="btn discret rond" data-fermer aria-label="Fermer" title="Fermer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <form class="corps">
+    <div class="moi"><span id="ajout-avatar"></span><label class="etire">Nom<input name="nom" maxlength="30" autocomplete="off" required></label></div>
+    <div id="ajout-choix" class="avatars"></div>
+    <label>Mot de passe (facultatif)<input name="mdp" type="password" minlength="4" maxlength="200" autocomplete="new-password"></label>
+    <button class="btn fort bloc">Créer le profil</button>
+    <p id="ajout-info" class="erreur" role="alert"></p>
+  </form>
+</dialog>
+<dialog id="qui" aria-labelledby="qui-titre">
+  <h2 id="qui-titre"></h2>
+  <div id="qui-liste"></div>
+  <form id="qui-mdp" hidden>
+    <span id="qui-avatar"></span>
+    <label><span class="cache">Mot de passe</span><input name="mdp" type="password" placeholder="Mot de passe" autocomplete="current-password"></label>
+    <button class="btn fort bloc">Entrer</button>
+    <button type="button" class="btn discret" id="qui-retour">Retour</button>
+  </form>
+  <p id="qui-info" class="erreur" role="alert"></p>
+</dialog>
+<dialog id="tirage" aria-labelledby="tirage-titre">
+  <div class="tete"><h2>Et si tu jouais à…</h2><button type="button" class="btn discret rond" data-fermer aria-label="Fermer" title="Fermer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="corps">
+    <div class="choix" id="temps" role="radiogroup" aria-label="Durée du jeu">
+      <label><input type="radio" name="temps" value="" checked><span>Tous</span></label><label><input type="radio" name="temps" value="court"><span>Moins de 10 h</span></label>
+      <label><input type="radio" name="temps" value="moyen"><span>10 à 25 h</span></label><label><input type="radio" name="temps" value="long"><span>Plus de 25 h</span></label>
+    </div>
+    <div id="tirage-boite"></div>
+    <div class="tirage-texte" aria-live="polite"><h3 id="tirage-titre"></h3><p id="tirage-infos" class="info"></p></div>
+    <div class="tirage-actions">
+      <button type="button" id="tirage-jouer" class="btn fort bloc">J'y joue</button>
+      <button type="button" id="tirage-autre" class="btn">Un autre</button>
+      <button type="button" id="tirage-fiche" class="btn">Voir la fiche</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="noter" aria-labelledby="noter-titre">
+  <div class="tete"><h2>Tu le notes combien ?</h2><button type="button" class="btn discret rond" data-fermer aria-label="Fermer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="corps">
+    <div id="noter-boite"></div>
+    <div class="tirage-texte"><h3 id="noter-titre"></h3></div>
+    <div id="notes" class="notes-choix" role="group" aria-label="Note sur 10"></div>
+    <button type="button" id="noter-sans" class="btn bloc">Plus tard</button>
+  </div>
+</dialog>
+<dialog id="importer" aria-labelledby="importer-titre">
+  <div class="tete"><h2 id="importer-titre">Importer une liste</h2><button type="button" class="btn discret rond" data-fermer aria-label="Fermer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="corps">
+    <div id="importer-inconnues"></div>
+    <p id="importer-info" class="info" aria-live="polite"></p>
+    <progress id="importer-barre" aria-label="Avancement" hidden></progress>
+    <label class="tout"><input type="checkbox" id="importer-tout"><span></span></label>
+    <ul id="importer-lignes"></ul>
+  </div>
+  <div class="pied"><button type="button" class="btn discret" id="importer-non"></button><button type="button" class="btn fort" id="importer-oui"></button></div>
+</dialog>
+<dialog id="visionneuse" aria-label="Image en grand">
+  <img id="vue" alt="">
+  <div class="vue-actions"><button type="button" class="btn" id="vue-avant">Précédente</button><span id="vue-rang"></span><button type="button" class="btn" id="vue-apres">Suivante</button><button type="button" class="btn" data-fermer>Fermer</button></div>
+</dialog>
+<div id="message" class="message" role="status" hidden></div>
+<script src="langue-en.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

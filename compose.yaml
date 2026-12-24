@@ -1,0 +1,16 @@
+services:
+  boxspine:
+    build: .
+    image: boxspine
+    container_name: boxspine
+    ports:
+      - "8090:8090"
+    volumes:
+      - boxspine:/data
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  boxspine:
+    name: boxspine
