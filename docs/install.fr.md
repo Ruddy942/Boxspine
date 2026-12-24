@@ -151,6 +151,22 @@ Tu ne connais pas l'adresse ? Tape `hostname -I` sur le serveur : c'est le premi
 
 **Pour les jaquettes**, va dans Réglages → **Jaquettes en ligne** et suis les étapes pour avoir une clé gratuite. Tu peux aussi commencer sans.
 
+## Hors de chez toi
+
+Chez toi, il n'y a rien à régler. Pour ouvrir Boxspine de l'extérieur, il faut l'un des deux :
+
+| | Comment ça marche | Pour qui |
+|---|---|---|
+| **VPN personnel** (conseillé) | Ton téléphone rejoint ton réseau de n'importe où. Boxspine reste invisible depuis Internet. | Presque tout le monde |
+| **VPS** (petit serveur loué) | Il donne une adresse publique à Boxspine et renvoie les visites chez toi. | Si tu sais déjà gérer un serveur |
+
+- **VPN personnel** : avec [WireGuard](https://www.wireguard.com/), souvent intégré à la box ou au NAS, ou [Tailscale](https://tailscale.com/), qui marche sans ouvrir de port sur la box. Active le VPN, puis ouvre l'adresse du serveur suivie de `:8090` (avec Tailscale, l'adresse qu'il donne au serveur).
+- **VPS** : relie-le à ton réseau par un VPN et installe dessus un proxy HTTPS, comme [Caddy](https://caddyserver.com/). **Mets d'abord un mot de passe à chaque profil** : tout le monde peut atteindre l'adresse.
+
+Un abonnement VPN qui sert à masquer ton adresse (NordVPN et autres) ne fait pas ça.
+
+**N'ouvre pas le port 8090 directement sur ta box** : la connexion n'est pas chiffrée, mots de passe compris.
+
 ## En cas de problème
 
 - **La page ne s'ouvre pas.** Vérifie que l'adresse commence par `http://` (pas `https://`) et finit par `:8090`, et que ton appareil est sur le même réseau. Si le serveur a un pare-feu : `sudo ufw allow 8090/tcp`.
@@ -182,8 +198,6 @@ Sans Docker :
 ```
 sudo -u boxspine env DATA_DIR=/var/lib/boxspine /opt/boxspine/venv/bin/python /opt/boxspine/app.py reset-password "Nom du profil"
 ```
-
-Boxspine est prévu pour un réseau domestique. Avant de l'ouvrir sur Internet, mets un mot de passe à chaque profil et passe par un proxy HTTPS.
 
 ## Tableau de bord (Homepage, etc.)
 

@@ -151,6 +151,22 @@ Don't know the address? Type `hostname -I` on the server: it's the first number.
 
 **For the covers**, go to Settings → **Online covers** and follow the steps to get a free key. You can also start without it.
 
+## Away from home
+
+At home, there is nothing to set up. To open Boxspine from outside, you need one of these:
+
+| | How it works | For whom |
+|---|---|---|
+| **Personal VPN** (recommended) | Your phone joins your home network from anywhere. Boxspine stays invisible from the Internet. | Almost everyone |
+| **VPS** (a small rented server) | It gives Boxspine a public address, and passes visits on to your home. | If you already know how to run a server |
+
+- **Personal VPN**: with [WireGuard](https://www.wireguard.com/), often built into the router or the NAS, or [Tailscale](https://tailscale.com/), which works without opening a port on the router. Turn the VPN on, then open the address of the server followed by `:8090` (with Tailscale, the address it gives to the server).
+- **VPS**: link it to your home with a VPN, and put an HTTPS proxy on it, such as [Caddy](https://caddyserver.com/). **Set a password on every profile first**: anyone can reach the address.
+
+A VPN subscription bought to hide your address (NordVPN and the like) does not do this.
+
+**Don't open port 8090 directly on your router**: the connection isn't encrypted, passwords included.
+
 ## If something goes wrong
 
 - **The page doesn't open.** Check that the address starts with `http://` (not `https://`) and ends with `:8090`, and that your device is on the same network. If the server has a firewall: `sudo ufw allow 8090/tcp`.
@@ -182,8 +198,6 @@ Without Docker:
 ```
 sudo -u boxspine env DATA_DIR=/var/lib/boxspine /opt/boxspine/venv/bin/python /opt/boxspine/app.py reset-password "Profile name"
 ```
-
-Boxspine is made for a home network. Before opening it to the Internet, set a password on every profile and put it behind an HTTPS proxy.
 
 ## Dashboard (Homepage, etc.)
 

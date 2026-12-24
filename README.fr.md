@@ -44,7 +44,7 @@ sudo docker compose up -d
 
 Ouvre ensuite `http://adresse-du-serveur:8090`.
 
-**Tu n'as jamais fait ça ?** Le [guide pas à pas](docs/install.fr.md) part de zéro : NAS, ligne de commande, ou sans Docker.
+**Tu n'as jamais fait ça ?** Le [guide pas à pas](docs/install.fr.md) part de zéro : NAS, ligne de commande, sans Docker, et accès hors de chez toi.
 
 ## Jaquettes
 
