@@ -25,10 +25,29 @@ jobs:
           docker run -d --name boxspine -p 8090:8090 boxspine
           curl --retry 15 --retry-delay 1 --retry-all-errors -fsS http://localhost:8090/api/sante
 
-  # A version tag (v1.2.3) publishes the image people download
+  windows:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'pull_request'
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install -r windows/requirements.txt
+      - run: python windows/build.py ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v0.0.0' }}
+      - run: python windows/test_exe.py
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: dist/Boxspine.exe
+
+  # A version tag (v1.2.3) publishes the image and the Windows program people download
   image:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: test
+    needs: [test, windows]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -54,3 +73,22 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+
+  release:
+    needs: image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: windows
+      - run: |
+          gh release create "$GITHUB_REF_NAME" Boxspine.exe --verify-tag --title "Boxspine ${GITHUB_REF_NAME#v}" --notes "**Windows:** download \`Boxspine.exe\` below and double-click it.
+
+          **Server, NAS:** \`ghcr.io/ruddy942/boxspine:${GITHUB_REF_NAME#v}\`
+
+          [Install guide](https://github.com/$GITHUB_REPOSITORY/blob/main/docs/install.md) · [Guide d'installation](https://github.com/$GITHUB_REPOSITORY/blob/main/docs/install.fr.md)"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

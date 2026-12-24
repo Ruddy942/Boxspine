@@ -44,7 +44,9 @@ Un bouton transforme les jaquettes en étagère. Chaque tranche prend les couleu
 
 ## Installer
 
-Sur un serveur avec Docker :
+**Sur un PC Windows :** télécharge [Boxspine.exe](https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe) et double-clique dessus. C'est tout ([détails](docs/install.fr.md#sur-un-pc-windows)).
+
+**Sur un serveur avec Docker :**
 
 ```
 mkdir -p ~/boxspine && cd ~/boxspine
@@ -54,7 +56,7 @@ sudo docker compose up -d
 
 Ouvre ensuite `http://adresse-du-serveur:8090`.
 
-**Tu n'as jamais fait ça ?** Le [guide pas à pas](docs/install.fr.md) part de zéro : NAS, ligne de commande, sans Docker, ou sur un VPS.
+**Tu n'as jamais fait ça ?** Le [guide pas à pas](docs/install.fr.md) part de zéro : Windows, NAS, ligne de commande, sans Docker, ou sur un VPS.
 
 **Tu veux l'ouvrir de partout ?** [Installe-le sur un VPS](docs/install.fr.md#sur-un-vps), ou garde-le chez toi avec un [VPN personnel](docs/install.fr.md#hors-de-chez-toi).
 

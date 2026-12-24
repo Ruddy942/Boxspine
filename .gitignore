@@ -4,3 +4,5 @@ __pycache__/
 /donnees/
 .env
 /venv/
+/build/
+/dist/

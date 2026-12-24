@@ -44,7 +44,9 @@ One button turns the covers into a shelf. Every spine takes the colors of its co
 
 ## Install
 
-On a server with Docker:
+**On a Windows PC:** download [Boxspine.exe](https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe) and double-click it. That's all ([details](docs/install.md#on-a-windows-pc)).
+
+**On a server with Docker:**
 
 ```
 mkdir -p ~/boxspine && cd ~/boxspine
@@ -54,7 +56,7 @@ sudo docker compose up -d
 
 Then open `http://your-server:8090`.
 
-**Never done this before?** The [step-by-step guide](docs/install.md) starts from zero: NAS, command line, without Docker, or on a VPS.
+**Never done this before?** The [step-by-step guide](docs/install.md) starts from zero: Windows, NAS, command line, without Docker, or on a VPS.
 
 **Want to open it from anywhere?** [Install it on a VPS](docs/install.md#on-a-vps), or keep it at home and use a [personal VPN](docs/install.md#away-from-home).
 

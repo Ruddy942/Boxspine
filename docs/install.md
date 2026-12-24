@@ -1,9 +1,12 @@
 # Installing Boxspine
 
-Boxspine runs on a machine that stays on: at home (a server, a NAS, a Raspberry Pi, an old PC) or on a small rented server (VPS). You then open it in the browser of your computer or phone.
+Boxspine opens in the browser of your computer or phone. The simplest way is to run it on your Windows PC: it works while the PC is on.
+
+To open it at any time, put it on a machine that stays on: a server, a NAS, a Raspberry Pi, or a small rented server (VPS).
 
 | You have… | Follow |
 |---|---|
+| A Windows PC | [On a Windows PC](#on-a-windows-pc) |
 | A NAS or a server with a web interface (Synology, Portainer…) | [Without the command line](#without-the-command-line) |
 | A Linux server, a Raspberry Pi, a virtual machine | [With the command line](#with-the-command-line) |
 | A Linux machine where you don't want Docker, or a Proxmox container | [Without Docker](#without-docker) |
@@ -12,6 +15,26 @@ Boxspine runs on a machine that stays on: at home (a server, a NAS, a Raspberry 
 Already installed at home? See how to [open it away from home](#away-from-home).
 
 You need about 300 MB of disk space, plus the images of your games, and a 64-bit machine (Intel, AMD or ARM).
+
+## On a Windows PC
+
+For Windows 10 and 11. Nothing else to install.
+
+1. Download [Boxspine.exe](https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe) and put it where you like, for example in Documents.
+2. Double-click it.
+3. Windows may show a blue screen, "Windows protected your PC", because the program isn't signed (a signature costs money). Click **More info**, then **Run anyway**.
+4. Windows may also ask about the network. To open Boxspine on your phone, allow **private networks** only. Otherwise, click Cancel.
+
+After a few seconds, Boxspine opens in your browser, along with this small window:
+
+![The Boxspine window, with the address for this PC and the one for the phone](images/windows.png)
+
+- **On your phone**, type the second address. The phone must be on the same Wi-Fi.
+- **To stop**, close the small window. **To start again**, double-click `Boxspine.exe`.
+- **To update**, close Boxspine, download the new file and replace the old one. Your collection stays.
+- **To uninstall**, delete `Boxspine.exe`. Your collection stays in `%LOCALAPPDATA%\Boxspine`: paste this in the address bar of File Explorer to find it.
+
+Moving to a server later? Settings → **Backup** on the PC, then "Restore a backup" on the server.
 
 ## Without the command line
 
@@ -257,6 +280,12 @@ Forgotten password, with Docker:
 
 ```
 sudo docker exec boxspine python app.py reset-password "Profile name"
+```
+
+On Windows, in PowerShell, from the folder of the program:
+
+```
+.\Boxspine.exe reset-password "Profile name"
 ```
 
 Without Docker:

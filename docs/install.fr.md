@@ -1,9 +1,12 @@
 # Installer Boxspine
 
-Boxspine tourne sur une machine qui reste allumée : chez toi (serveur, NAS, Raspberry Pi, vieux PC) ou sur un petit serveur loué (VPS). Tu l'ouvres ensuite dans le navigateur de ton ordinateur ou de ton téléphone.
+Boxspine s'ouvre dans le navigateur de ton ordinateur ou de ton téléphone. Le plus simple est de le lancer sur ton PC Windows : il marche tant que le PC est allumé.
+
+Pour l'ouvrir à tout moment, mets-le sur une machine qui reste allumée : un serveur, un NAS, un Raspberry Pi ou un petit serveur loué (VPS).
 
 | Tu as… | Suis |
 |---|---|
+| Un PC Windows | [Sur un PC Windows](#sur-un-pc-windows) |
 | Un NAS ou un serveur avec une interface web (Synology, Portainer…) | [Sans ligne de commande](#sans-ligne-de-commande) |
 | Un serveur Linux, un Raspberry Pi, une machine virtuelle | [En ligne de commande](#en-ligne-de-commande) |
 | Une machine Linux où tu ne veux pas de Docker, ou un conteneur Proxmox | [Sans Docker](#sans-docker) |
@@ -12,6 +15,26 @@ Boxspine tourne sur une machine qui reste allumée : chez toi (serveur, NAS, Ras
 Déjà installé chez toi ? Vois comment [l'ouvrir hors de chez toi](#hors-de-chez-toi).
 
 Il faut environ 300 Mo d'espace, plus les images de tes jeux, et une machine 64 bits (Intel, AMD ou ARM).
+
+## Sur un PC Windows
+
+Pour Windows 10 et 11. Rien d'autre à installer.
+
+1. Télécharge [Boxspine.exe](https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe) et range-le où tu veux, par exemple dans Documents.
+2. Double-clique dessus.
+3. Windows peut afficher un écran bleu, « Windows a protégé votre ordinateur », car le programme n'est pas signé (une signature est payante). Clique sur **Informations complémentaires**, puis sur **Exécuter quand même**.
+4. Windows peut aussi poser une question sur le réseau. Pour ouvrir Boxspine sur ton téléphone, autorise seulement les **réseaux privés**. Sinon, clique sur Annuler.
+
+Après quelques secondes, Boxspine s'ouvre dans ton navigateur, avec cette petite fenêtre :
+
+![La fenêtre de Boxspine, avec l'adresse pour ce PC et celle pour le téléphone](images/windows.fr.png)
+
+- **Sur ton téléphone**, tape la deuxième adresse. Il doit être sur le même Wi-Fi.
+- **Pour arrêter**, ferme la petite fenêtre. **Pour relancer**, double-clique sur `Boxspine.exe`.
+- **Pour mettre à jour**, ferme Boxspine, télécharge le nouveau fichier et remplace l'ancien. Ta collection reste.
+- **Pour désinstaller**, supprime `Boxspine.exe`. Ta collection reste dans `%LOCALAPPDATA%\Boxspine` : colle ceci dans la barre d'adresse de l'Explorateur pour la trouver.
+
+Tu passes à un serveur plus tard ? Réglages → **Copie de ma collection** sur le PC, puis « Remettre une copie » sur le serveur.
 
 ## Sans ligne de commande
 
@@ -257,6 +280,12 @@ Mot de passe oublié, avec Docker :
 
 ```
 sudo docker exec boxspine python app.py reset-password "Nom du profil"
+```
+
+Sous Windows, dans PowerShell, depuis le dossier du programme :
+
+```
+.\Boxspine.exe reset-password "Nom du profil"
 ```
 
 Sans Docker :

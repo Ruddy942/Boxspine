@@ -51,6 +51,7 @@ except ImportError:  # l'appli marche sans, la lecture sur photo est juste indis
     zxingcpp = None
 
 DATA = Path(os.environ.get("DATA_DIR", "/data"))
+HOST = os.environ.get("HOST", "0.0.0.0")
 PORT = int(os.environ.get("PORT", "8090"))
 STATIC = Path(__file__).parent / "static"
 COVERS = DATA / "jaquettes"
@@ -1627,15 +1628,18 @@ class Handler(BaseHTTPRequestHandler):
 
 FILES = {p.name for p in STATIC.iterdir() if p.is_file()}
 
+def reset_password(name):
+    with base() as con:
+        return con.execute("UPDATE profils SET mdp='' WHERE nom=?", (name,)).rowcount > 0
+
+
 if __name__ == "__main__":
     prepare()
     if sys.argv[1:2] in (["sans-mot-de-passe"], ["reset-password"]):
-        with base() as con:
-            done = con.execute("UPDATE profils SET mdp='' WHERE nom=?", (" ".join(sys.argv[2:]),)).rowcount
-        if not done:
+        if not reset_password(" ".join(sys.argv[2:])):
             sys.exit("Aucun profil de ce nom. / No profile with this name.")
         print("Mot de passe enlevé. / Password removed.")
         sys.exit()
     threading.Thread(target=fill_durations, daemon=True).start()
     print(f"Boxspine: http://localhost:{PORT}", flush=True)
-    ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
+    ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
