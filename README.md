@@ -54,7 +54,9 @@ sudo docker compose up -d
 
 Then open `http://your-server:8090`.
 
-**Never done this before?** The [step-by-step guide](docs/install.md) starts from zero: NAS, command line, without Docker, and access away from home.
+**Never done this before?** The [step-by-step guide](docs/install.md) starts from zero: NAS, command line, or without Docker.
+
+**Want to open it away from home?** You need a [personal VPN or a VPS](docs/install.md#away-from-home).
 
 ## Covers
 

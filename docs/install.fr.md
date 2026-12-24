@@ -8,6 +8,8 @@ Boxspine tourne sur une machine qui reste allumée chez toi (serveur, NAS, Raspb
 | Un serveur Linux, un Raspberry Pi, une machine virtuelle | [En ligne de commande](#en-ligne-de-commande) |
 | Une machine Linux où tu ne veux pas de Docker, ou un conteneur Proxmox | [Sans Docker](#sans-docker) |
 
+Déjà installé ? Vois comment [l'ouvrir hors de chez toi](#hors-de-chez-toi).
+
 Il faut environ 300 Mo d'espace, plus les images de tes jeux, et une machine 64 bits (Intel, AMD ou ARM).
 
 ## Sans ligne de commande

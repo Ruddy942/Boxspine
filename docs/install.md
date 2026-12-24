@@ -8,6 +8,8 @@ Boxspine runs on a machine that stays on at home (a server, a NAS, a Raspberry P
 | A Linux server, a Raspberry Pi, a virtual machine | [With the command line](#with-the-command-line) |
 | A Linux machine where you don't want Docker, or a Proxmox container | [Without Docker](#without-docker) |
 
+Already installed? See how to [open it away from home](#away-from-home).
+
 You need about 300 MB of disk space, plus the images of your games, and a 64-bit machine (Intel, AMD or ARM).
 
 ## Without the command line
