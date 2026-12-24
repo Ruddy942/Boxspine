@@ -3,6 +3,8 @@
 <p align="center"><b>Ton étagère de jeux, toujours avec toi.</b><br>L'appli des collectionneurs de jeux vidéo physiques, hébergée chez toi.</p>
 <p align="center"><a href="README.md">English</a> · Français</p>
 
+<p align="center"><a href="#installer"><img src="docs/images/button-install.fr.png" height="48" alt="Installer"></a>&nbsp;&nbsp;<a href="https://ko-fi.com/ruddy942"><img src="docs/images/button-coffee.fr.png" height="48" alt="M'offrir un café"></a></p>
+
 ![Boxspine sur ordinateur et téléphone](docs/images/hero.webp)
 
 ## Toutes tes jaquettes d'un coup d'œil
@@ -99,7 +101,9 @@ Boxspine ne va en ligne que pour chercher des infos :
 
 ## Soutenir Boxspine
 
-Boxspine est gratuit et le restera. Si tu l'aimes bien, tu peux [m'offrir un café](https://ko-fi.com/ruddy942).
+Boxspine est gratuit et le restera. Si tu l'aimes bien, tu peux m'offrir un café.
+
+<a href="https://ko-fi.com/ruddy942"><img src="docs/images/button-coffee.fr.png" height="48" alt="M'offrir un café"></a>
 
 ## Sous le capot
 

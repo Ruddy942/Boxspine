@@ -3,6 +3,8 @@
 <p align="center"><b>Your game shelf, always with you.</b><br>A self-hosted app for physical video game collectors.</p>
 <p align="center">English · <a href="README.fr.md">Français</a></p>
 
+<p align="center"><a href="#install"><img src="docs/images/button-install.png" height="48" alt="Install"></a>&nbsp;&nbsp;<a href="https://ko-fi.com/ruddy942"><img src="docs/images/button-coffee.png" height="48" alt="Buy me a coffee"></a></p>
+
 ![Boxspine on a computer and a phone](docs/images/hero.webp)
 
 ## All your covers at a glance
@@ -99,7 +101,9 @@ Boxspine only goes online to look things up:
 
 ## Support Boxspine
 
-Boxspine is free and stays free. If you like it, you can [buy me a coffee](https://ko-fi.com/ruddy942).
+Boxspine is free and stays free. If you like it, you can buy me a coffee.
+
+<a href="https://ko-fi.com/ruddy942"><img src="docs/images/button-coffee.png" height="48" alt="Buy me a coffee"></a>
 
 ## Under the hood
 
