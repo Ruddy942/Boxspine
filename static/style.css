@@ -214,7 +214,9 @@ legend { padding: 0 0 10px; font: 600 17px/1.2 var(--din); }
 .themes input:focus-visible + span, .styles input:focus-visible + span { outline: 3px dashed currentColor; outline-offset: 2px; }
 .themes b { display: flex; gap: 5px; height: 26px; } .themes i { flex: 1; border-radius: 6px; background: var(--plan); } .themes i + i { background: var(--touche); } .themes i + i + i { background: var(--fort); }
 .styles b { display: flex; gap: 6px; } .styles i { width: 32px; height: 32px; }
-#reglages ol { margin: 0 0 14px; padding-left: 20px; font-size: 14px; display: grid; gap: 6px; }
+#reglages ol { margin: 0 0 24px; padding-left: 22px; font-size: 15px; line-height: 1.5; display: grid; gap: 20px; }
+#reglages ol p { margin: 0; } #reglages ol p + p { margin-top: 6px; } #reglages ol p + p, #reglages dt { color: var(--doux); }
+#reglages dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin: 10px 0 0; } #reglages :is(dt, dd) { margin: 0; padding: 0; border: 0; }
 #reglages a:not(.btn) { color: var(--texte); }
 #form-igdb { display: grid; gap: 12px; justify-items: start; } #form-igdb label { width: min(360px, 100%); }
 .ligne { display: flex; gap: 8px; width: 100%; } .ligne .etire { flex: 1; } .ligne input { margin-top: 0 !important; }

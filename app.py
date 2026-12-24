@@ -51,7 +51,7 @@ try:
 except ImportError:  # l'appli marche sans, la lecture sur photo est juste indisponible
     zxingcpp = None
 
-VERSION = "1.2.0"  # le numéro de l'étiquette git, sans le v
+VERSION = "1.2.1"  # le numéro de l'étiquette git, sans le v
 RELEASES = "https://api.github.com/repos/Ruddy942/Boxspine/releases/latest"
 DATA = Path(os.environ.get("DATA_DIR", "/data"))
 HOST = os.environ.get("HOST", "0.0.0.0")

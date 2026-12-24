@@ -174,9 +174,24 @@
       <p id="igdb-etat" class="info"></p>
       <div id="igdb-aide">
         <ol>
-          <li>Connecte-toi sur <a href="https://dev.twitch.tv/console/apps/create" target="_blank" rel="noopener noreferrer">dev.twitch.tv</a> (la double authentification doit être activée).</li>
-          <li>Nom : ce que tu veux. URL de redirection : <code>http://localhost</code>. Catégorie : Application Integration. Type : Confidentiel.</li>
-          <li>Ouvre l'application créée, copie l'identifiant client, puis clique sur « Nouveau secret ».</li>
+          <li>
+            <p>Connecte-toi sur <a href="https://dev.twitch.tv/console/apps/create" target="_blank" rel="noopener noreferrer">dev.twitch.tv</a></p>
+            <p>La double authentification doit être activée.</p>
+          </li>
+          <li>
+            <p>Remplis le formulaire :</p>
+            <dl>
+              <dt>Nom</dt><dd>Ce que tu veux</dd>
+              <dt>URL de redirection</dt><dd><code>http://localhost</code></dd>
+              <dt>Catégorie</dt><dd>Application Integration</dd>
+              <dt>Type de client</dt><dd>Confidentiel</dd>
+            </dl>
+          </li>
+          <li>
+            <p>Ouvre l'application créée.</p>
+            <p>Copie l'identifiant client.</p>
+            <p>Clique sur « Nouveau secret » et copie-le aussi.</p>
+          </li>
         </ol>
         <form id="form-igdb">
           <label>Identifiant client<input name="id" autocomplete="off" spellcheck="false"></label>
