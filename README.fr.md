@@ -5,9 +5,15 @@
 
 ![Boxspine sur ordinateur et téléphone](docs/images/hero.webp)
 
-## Ton étagère, tranche par tranche
+## Toutes tes jaquettes d'un coup d'œil
 
-Chaque jeu prend les couleurs de sa jaquette et trouve sa place : par licence, par année ou par note. Repère ce qui est fini, ce qui attend et ce que tu as prêté.
+Chaque jeu avec sa jaquette et sa console, trié par licence, par année ou par note. Repère ce qui est fini, ce qui attend et ce que tu as prêté.
+
+![Toutes les jaquettes d'une collection](docs/images/covers.webp)
+
+## Ou ton étagère, tranche par tranche
+
+Un bouton transforme les jaquettes en étagère. Chaque tranche prend les couleurs de sa jaquette.
 
 ![Gros plan sur l'étagère](docs/images/shelf.webp)
 

@@ -5,9 +5,15 @@
 
 ![Boxspine on a computer and a phone](docs/images/hero.webp)
 
-## Your shelf, spine by spine
+## All your covers at a glance
 
-Every game takes the colors of its cover and finds its place: by series, by year or by rating. Spot what's finished, what's waiting, and what you lent to a friend.
+Every game with its cover and its console, sorted by series, by year or by rating. Spot what's finished, what's waiting, and what you lent to a friend.
+
+![All the covers of a collection](docs/images/covers.webp)
+
+## Or your shelf, spine by spine
+
+One button turns the covers into a shelf. Every spine takes the colors of its cover.
 
 ![Close-up of the shelf](docs/images/shelf.webp)
 
