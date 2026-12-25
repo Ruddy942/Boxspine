@@ -39,7 +39,7 @@ One button switches between the shelf and the covers. Every game with its cover 
 ## In your pocket
 
 - **At the flea market**: type the title or scan the barcode, and see right away if you already have it.
-- **On the couch**: let Boxspine pick tonight's game.
+- **On the couch**: let Boxspine pick tonight's game, among the ones you haven't played yet.
 - **In December**: look back on your year.
 
 ![Do I have it, random game and year in review, on a phone](docs/images/phones.webp)

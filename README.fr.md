@@ -39,7 +39,7 @@ Un bouton passe de l'étagère aux jaquettes. Chaque jeu avec sa jaquette et sa 
 ## Dans ta poche
 
 - **En brocante** : tape le titre ou scanne le code-barres, et tu vois tout de suite si tu l'as déjà.
-- **Sur le canapé** : laisse Boxspine choisir le jeu de ce soir.
+- **Sur le canapé** : laisse Boxspine choisir le jeu de ce soir, parmi ceux que tu n'as pas encore faits.
 - **En décembre** : revois ton année.
 
 ![Je l'ai déjà, jeu au hasard et bilan de l'année, sur téléphone](docs/images/phones.webp)
