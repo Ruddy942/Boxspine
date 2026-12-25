@@ -1,6 +1,8 @@
 # With Docker
 
-Copy the commands one by one. If you are logged in as `root`, leave out `sudo`.
+Copy the commands one by one.
+
+If you are logged in as `root`, leave out `sudo`.
 
 ## 1. Connect to the server
 
