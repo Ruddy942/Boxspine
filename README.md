@@ -58,45 +58,21 @@ Boxspine runs with or without Docker. Pick what you have:
 | You have… | How to install it |
 |---|---|
 | 🪟 **A Windows PC** | Download [Boxspine.exe](https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe) and double-click it ([details](docs/install.md#on-a-windows-pc)) |
-| 📦 **Proxmox (LXC container)** | [Directly in a container, without Docker](#without-docker) |
-| 🐧 **Linux: Debian, Ubuntu…** | [Without Docker](#without-docker), or [with Docker](docs/install.md#with-the-command-line) |
-| 🐳 **Docker** | [Three commands](#with-docker) |
+| 📦 **Proxmox (LXC container)** | [Directly in a container, without Docker](docs/install.md#without-docker) |
+| 🐧 **Linux: Debian, Ubuntu…** | [Without Docker](docs/install.md#without-docker), or [with Docker](docs/install.md#with-the-command-line) |
+| 🐳 **Docker** | [A few commands to copy](docs/install.md#with-the-command-line) |
 | 🗄️ **A NAS: Synology, Portainer…** | [Paste one file, no command line](docs/install.md#without-the-command-line) |
 | 🍓 **A Raspberry Pi** (64-bit system) | [With Docker](docs/install.md#with-the-command-line) |
 | ☁️ **A rented server (VPS)** | [With HTTPS, opens from anywhere](docs/install.md#on-a-vps) |
 
-**Never done this before?** Follow the [step-by-step guide](docs/install.md), from scratch.
+**Never done this before?**<br>
+Follow the [step-by-step guide](docs/install.md), from scratch.
 
-**What does it need?** 1 core, 512 MB of memory and 8 GB of disk are plenty, for about 13,000 games ([recommended specs](docs/install.md#recommended-specs)).
+**What does it need?**<br>
+1 core, 512 MB of memory and 8 GB of disk are plenty, for about 13,000 games ([recommended specs](docs/install.md#recommended-specs)).
 
-**Want to open it away from home?** Use a [personal VPN](docs/install.md#away-from-home), or install it on a [VPS](docs/install.md#on-a-vps).
-
-### Without Docker
-
-In the console of a Proxmox container (LXC), or on Debian and Ubuntu, as `root`:
-
-```
-apt update
-apt install -y git python3-venv
-git clone https://github.com/Ruddy942/Boxspine.git /opt/boxspine
-python3 -m venv /opt/boxspine/venv
-/opt/boxspine/venv/bin/pip install -r /opt/boxspine/requirements.txt
-useradd --system --no-create-home boxspine
-cp /opt/boxspine/boxspine.service /etc/systemd/system/
-systemctl enable --now boxspine
-```
-
-Then open `http://your-server:8090`, or `http://address-of-the-container:8090`. More in the [guide](docs/install.md#without-docker).
-
-### With Docker
-
-```
-mkdir -p ~/boxspine && cd ~/boxspine
-curl -fLO https://raw.githubusercontent.com/Ruddy942/Boxspine/main/compose.yaml
-sudo docker compose up -d
-```
-
-Then open `http://your-server:8090`.
+**Want to open it away from home?**<br>
+Use a [personal VPN](docs/install.md#away-from-home), or install it on a [VPS](docs/install.md#on-a-vps).
 
 ## Covers
 
