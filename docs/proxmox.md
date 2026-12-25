@@ -19,7 +19,7 @@ Click **Create CT**, at the top right, and fill in:
 | **Disks** | 8 GB |
 | **CPU** | 1 core |
 | **Memory** | 512 MB |
-| **Network** | IPv4: `DHCP` |
+| **Network** | IPv4: `DHCP`. Your router gives the container an address, nothing to work out. |
 | **DNS** | Leave as is |
 | **Confirm** | Check "Start after created", then **Finish** |
 
@@ -55,7 +55,7 @@ Next, on your phone and for the covers: [open Boxspine](open.md).
 
 Click the container, then **Options**. Double-click **Start at boot** and check the box: Boxspine comes back by itself when Proxmox restarts.
 
-To keep the same address, reserve it in the settings of your router.
+With `DHCP`, the address may change one day. To keep it, reserve it in the settings of your router.
 
 ## Update
 

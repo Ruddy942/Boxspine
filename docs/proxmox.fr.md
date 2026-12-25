@@ -19,7 +19,7 @@ Clique sur **Créer un conteneur**, en haut à droite, et remplis :
 | **Disques** | 8 Go |
 | **Processeur** | 1 cœur |
 | **Mémoire** | 512 Mo |
-| **Réseau** | IPv4 : `DHCP` |
+| **Réseau** | IPv4 : `DHCP`. Ta box donne une adresse au conteneur, tu n'as rien à calculer. |
 | **DNS** | Ne change rien |
 | **Confirmation** | Coche « Démarrer après création », puis **Terminer** |
 
@@ -55,7 +55,7 @@ La suite, sur téléphone et pour les jaquettes : [ouvrir Boxspine](open.fr.md).
 
 Clique sur le conteneur, puis sur **Options**. Double-clique sur **Démarrer à l'amorçage** et coche la case : Boxspine revient tout seul quand Proxmox redémarre.
 
-Pour que l'adresse ne change pas, réserve-la dans les réglages de ta box.
+Avec `DHCP`, l'adresse peut changer un jour. Pour la garder, réserve-la dans les réglages de ta box.
 
 ## Mettre à jour
 
