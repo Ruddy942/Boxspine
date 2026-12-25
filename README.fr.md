@@ -47,7 +47,7 @@ Un bouton passe de l'étagère aux jaquettes. Chaque jeu avec sa jaquette et sa 
 ## Et aussi
 
 - **Prêts** : qui a emprunté quoi, et depuis quand.
-- **Import** de ta liste Excel ou CSV, export quand tu veux.
+- **Import et export** : importe ta liste Excel ou CSV, et exporte ta collection quand tu veux.
 - **Profils** pour toute la famille, avec un mot de passe facultatif.
 - **Thèmes et boutons de manette** : PlayStation, Xbox, Nintendo, clair, sombre…
 - **Français et anglais.**

@@ -47,7 +47,7 @@ One button switches between the shelf and the covers. Every game with its cover 
 ## And also
 
 - **Loans**: who borrowed what, and since when.
-- **Import** your Excel or CSV list, export it whenever you want.
+- **Import and export**: import your Excel or CSV list, and export your collection whenever you want.
 - **Profiles** for the whole family, with an optional password.
 - **Themes and controller buttons**: PlayStation, Xbox, Nintendo, light, dark…
 - **English and French.**
