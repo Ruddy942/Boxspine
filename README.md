@@ -53,7 +53,7 @@ One button switches between the shelf and the covers. Every game with its cover 
 
 ## Install
 
-Boxspine runs with or without Docker. Pick what you have:
+Pick what you have:
 
 | You have… | How to install it |
 |---|---|

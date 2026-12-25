@@ -53,7 +53,7 @@ Un bouton passe de l'étagère aux jaquettes. Chaque jeu avec sa jaquette et sa 
 
 ## Installer
 
-Boxspine marche avec ou sans Docker. Choisis selon ce que tu as :
+Choisis selon ce que tu as :
 
 | Tu as… | Comment l'installer |
 |---|---|
