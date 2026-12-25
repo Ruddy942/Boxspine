@@ -3,7 +3,7 @@
 <p align="center"><b>Your game shelf, always with you.</b><br>Your boxed games on a real shelf, spine by spine. On your own machine, no subscription.</p>
 <p align="center">English · <a href="README.fr.md">Français</a></p>
 
-<p align="center"><a href="https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe"><img src="docs/images/button-windows.png" height="48" alt="Download for Windows"></a>&nbsp;&nbsp;<a href="#install"><img src="docs/images/button-install.png" height="48" alt="Install"></a>&nbsp;&nbsp;<a href="https://ko-fi.com/ruddy942"><img src="docs/images/button-coffee.png" height="48" alt="Buy me a coffee"></a></p>
+<p align="center"><a href="#install"><img src="docs/images/button-install.png" height="48" alt="Install"></a>&nbsp;&nbsp;<a href="https://ko-fi.com/ruddy942"><img src="docs/images/button-coffee.png" height="48" alt="Buy me a coffee"></a></p>
 
 ![Boxspine on a computer and a phone](docs/images/hero.webp)
 

@@ -3,7 +3,7 @@
 <p align="center"><b>Ton étagère de jeux, toujours avec toi.</b><br>Tes jeux en boîte sur une vraie étagère, tranche par tranche. Chez toi, sans abonnement.</p>
 <p align="center"><a href="README.md">English</a> · Français</p>
 
-<p align="center"><a href="https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe"><img src="docs/images/button-windows.fr.png" height="48" alt="Télécharger pour Windows"></a>&nbsp;&nbsp;<a href="#installer"><img src="docs/images/button-install.fr.png" height="48" alt="Installer"></a>&nbsp;&nbsp;<a href="https://ko-fi.com/ruddy942"><img src="docs/images/button-coffee.fr.png" height="48" alt="M'offrir un café"></a></p>
+<p align="center"><a href="#installer"><img src="docs/images/button-install.fr.png" height="48" alt="Installer"></a>&nbsp;&nbsp;<a href="https://ko-fi.com/ruddy942"><img src="docs/images/button-coffee.fr.png" height="48" alt="M'offrir un café"></a></p>
 
 ![Boxspine sur ordinateur et téléphone](docs/images/hero.webp)
 
