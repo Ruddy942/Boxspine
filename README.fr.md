@@ -13,11 +13,13 @@ Comme celle de ton salon : chaque tranche prend les couleurs de sa jaquette, ave
 
 ![Gros plan sur l'étagère](docs/images/shelf.webp)
 
-## Toutes tes consoles, pas qu'une seule marque
+## Toutes tes consoles et tous tes accessoires
+
+![Les consoles sur ordinateur et les accessoires sur téléphone](docs/images/consoles.webp)
 
 - **PlayStation, Nintendo, Xbox, Sega et PC** : 29 consoles sont prêtes à l'emploi, de la NES à la Switch 2.
 - **Neo Geo, Atari, PC Engine…** : tape le nom dans les Réglages et la console s'ajoute, avec ses jaquettes.
-- **Les consoles et les accessoires** se rangent aussi dans ta collection, avec plus de 150 photos fournies.
+- **Plus de 150 photos** de consoles et d'accessoires sont fournies.
 
 ## Ou toutes tes jaquettes d'un coup d'œil
 
@@ -35,7 +37,7 @@ Un bouton passe de l'étagère aux jaquettes. Chaque jeu avec sa jaquette et sa 
 
 ## Dans ta poche
 
-- **En brocante** : tape le titre ou scanne le code-barres, et sache si tu l'as déjà.
+- **En brocante** : tape le titre ou scanne le code-barres, et tu vois tout de suite si tu l'as déjà.
 - **Sur le canapé** : laisse Boxspine choisir le jeu de ce soir.
 - **En décembre** : revois ton année.
 
@@ -63,7 +65,7 @@ Boxspine marche avec ou sans Docker. Choisis selon ce que tu as :
 | 🍓 **Un Raspberry Pi** (système 64 bits) | [Avec Docker](docs/install.fr.md#en-ligne-de-commande) |
 | ☁️ **Un serveur loué (VPS)** | [En HTTPS, ouvert de partout](docs/install.fr.md#sur-un-vps) |
 
-**Tu n'as jamais fait ça ?** Le [guide pas à pas](docs/install.fr.md) part de zéro.
+**Tu n'as jamais fait ça ?** Suis le [guide pas à pas](docs/install.fr.md), en partant de zéro.
 
 **Que faut-il comme machine ?** 1 cœur, 512 Mo de mémoire et 8 Go de disque suffisent largement, pour environ 13 000 jeux ([configuration conseillée](docs/install.fr.md#configuration-conseillée)).
 

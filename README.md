@@ -13,11 +13,13 @@ Like the one in your living room: every spine takes the colors of its cover, wit
 
 ![Close-up of the shelf](docs/images/shelf.webp)
 
-## Every console, not just one brand
+## All your consoles and accessories
+
+![Consoles on a computer, accessories on a phone](docs/images/consoles.webp)
 
 - **PlayStation, Nintendo, Xbox, Sega and PC**: 29 consoles are ready to use, from the NES to the Switch 2.
 - **Neo Geo, Atari, PC Engine…**: type the name in Settings, and the console is added, with its covers.
-- **Consoles and accessories** go in your collection too, with more than 150 photos included.
+- **More than 150 photos** of consoles and accessories are included.
 
 ## Or all your covers at a glance
 
@@ -35,7 +37,7 @@ One button switches between the shelf and the covers. Every game with its cover 
 
 ## In your pocket
 
-- **At the flea market**: type the title or scan the barcode, and know if you already have it.
+- **At the flea market**: type the title or scan the barcode, and see right away if you already have it.
 - **On the couch**: let Boxspine pick tonight's game.
 - **In December**: look back on your year.
 
@@ -63,7 +65,7 @@ Boxspine runs with or without Docker. Pick what you have:
 | 🍓 **A Raspberry Pi** (64-bit system) | [With Docker](docs/install.md#with-the-command-line) |
 | ☁️ **A rented server (VPS)** | [With HTTPS, opens from anywhere](docs/install.md#on-a-vps) |
 
-**Never done this before?** The [step-by-step guide](docs/install.md) starts from zero.
+**Never done this before?** Follow the [step-by-step guide](docs/install.md), from scratch.
 
 **What does it need?** 1 core, 512 MB of memory and 8 GB of disk are plenty, for about 13,000 games ([recommended specs](docs/install.md#recommended-specs)).
 
