@@ -1,11 +1,17 @@
 <p align="center"><img src="static/icone.svg" width="96" alt=""></p>
 <h1 align="center">Boxspine</h1>
-<p align="center"><b>Your game shelf, always with you.</b><br>A self-hosted app for physical video game collectors.</p>
+<p align="center"><b>Your game shelf, always with you.</b><br>Your boxed games on a real shelf, spine by spine. On your own machine, no subscription.</p>
 <p align="center">English · <a href="README.fr.md">Français</a></p>
 
-<p align="center"><a href="#install"><img src="docs/images/button-install.png" height="48" alt="Install"></a>&nbsp;&nbsp;<a href="https://ko-fi.com/ruddy942"><img src="docs/images/button-coffee.png" height="48" alt="Buy me a coffee"></a></p>
+<p align="center"><a href="https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe"><img src="docs/images/button-windows.png" height="48" alt="Download for Windows"></a>&nbsp;&nbsp;<a href="#install"><img src="docs/images/button-install.png" height="48" alt="Install"></a>&nbsp;&nbsp;<a href="https://ko-fi.com/ruddy942"><img src="docs/images/button-coffee.png" height="48" alt="Buy me a coffee"></a></p>
 
 ![Boxspine on a computer and a phone](docs/images/hero.webp)
+
+## Your shelf, spine by spine
+
+Like the one in your living room: every spine takes the colors of its cover, with its console on top.
+
+![Close-up of the shelf](docs/images/shelf.webp)
 
 ## Every console, not just one brand
 
@@ -13,17 +19,11 @@
 - **Neo Geo, Atari, PC Engine…**: type the name in Settings, and the console is added, with its covers.
 - **Consoles and accessories** go in your collection too, with more than 150 photos included.
 
-## All your covers at a glance
+## Or all your covers at a glance
 
-Every game with its cover and its console, sorted by series, by year or by rating. Spot what's finished, what's waiting, and what you lent to a friend.
+One button switches between the shelf and the covers. Every game with its cover and its console, sorted by series, by year or by rating. Spot what's finished, what's waiting, and what you lent to a friend.
 
 ![All the covers of a collection](docs/images/covers.webp)
-
-## Or your shelf, spine by spine
-
-One button turns the covers into a shelf. Every spine takes the colors of its cover.
-
-![Close-up of the shelf](docs/images/shelf.webp)
 
 ## Every game has its page
 

@@ -1,11 +1,17 @@
 <p align="center"><img src="static/icone.svg" width="96" alt=""></p>
 <h1 align="center">Boxspine</h1>
-<p align="center"><b>Ton étagère de jeux, toujours avec toi.</b><br>L'appli des collectionneurs de jeux vidéo physiques, hébergée chez toi.</p>
+<p align="center"><b>Ton étagère de jeux, toujours avec toi.</b><br>Tes jeux en boîte sur une vraie étagère, tranche par tranche. Chez toi, sans abonnement.</p>
 <p align="center"><a href="README.md">English</a> · Français</p>
 
-<p align="center"><a href="#installer"><img src="docs/images/button-install.fr.png" height="48" alt="Installer"></a>&nbsp;&nbsp;<a href="https://ko-fi.com/ruddy942"><img src="docs/images/button-coffee.fr.png" height="48" alt="M'offrir un café"></a></p>
+<p align="center"><a href="https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe"><img src="docs/images/button-windows.fr.png" height="48" alt="Télécharger pour Windows"></a>&nbsp;&nbsp;<a href="#installer"><img src="docs/images/button-install.fr.png" height="48" alt="Installer"></a>&nbsp;&nbsp;<a href="https://ko-fi.com/ruddy942"><img src="docs/images/button-coffee.fr.png" height="48" alt="M'offrir un café"></a></p>
 
 ![Boxspine sur ordinateur et téléphone](docs/images/hero.webp)
+
+## Ton étagère, tranche par tranche
+
+Comme celle de ton salon : chaque tranche prend les couleurs de sa jaquette, avec sa console en haut.
+
+![Gros plan sur l'étagère](docs/images/shelf.webp)
 
 ## Toutes tes consoles, pas qu'une seule marque
 
@@ -13,17 +19,11 @@
 - **Neo Geo, Atari, PC Engine…** : tape le nom dans les Réglages et la console s'ajoute, avec ses jaquettes.
 - **Les consoles et les accessoires** se rangent aussi dans ta collection, avec plus de 150 photos fournies.
 
-## Toutes tes jaquettes d'un coup d'œil
+## Ou toutes tes jaquettes d'un coup d'œil
 
-Chaque jeu avec sa jaquette et sa console, trié par licence, par année ou par note. Repère ce qui est fini, ce qui attend et ce que tu as prêté.
+Un bouton passe de l'étagère aux jaquettes. Chaque jeu avec sa jaquette et sa console, trié par licence, par année ou par note. Repère ce qui est fini, ce qui attend et ce que tu as prêté.
 
 ![Toutes les jaquettes d'une collection](docs/images/covers.webp)
-
-## Ou ton étagère, tranche par tranche
-
-Un bouton transforme les jaquettes en étagère. Chaque tranche prend les couleurs de sa jaquette.
-
-![Gros plan sur l'étagère](docs/images/shelf.webp)
 
 ## Chaque jeu a sa page
 
