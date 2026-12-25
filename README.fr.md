@@ -30,7 +30,8 @@ Un bouton passe de l'étagère aux jaquettes. Chaque jeu avec sa jaquette et sa 
 ## Chaque jeu a sa page
 
 - **Le jeu** : images, résumé, durée, ta note.
-- **Ton exemplaire** : boîte, notice, état du disque, édition, prix payé. Il manque la notice ? Son icône passe en rouge.
+- **Ton exemplaire** : boîte, notice, état du disque, édition, prix payé.
+- **Il manque la notice ?** Son icône passe en rouge.
 - **La licence** : vois ce qu'il te manque et ajoute-le à tes envies.
 
 ![La page d'un jeu, et un jeu sans notice sur téléphone](docs/images/game.webp)

@@ -30,7 +30,8 @@ One button switches between the shelf and the covers. Every game with its cover 
 ## Every game has its page
 
 - **The game**: artwork, summary, playtime, your rating.
-- **Your copy**: box, manual, disc condition, edition, price paid. A missing manual? Its icon turns red.
+- **Your copy**: box, manual, disc condition, edition, price paid.
+- **A missing manual?** Its icon turns red.
 - **The series**: see which games you're missing, and add them to your wishlist.
 
 ![The page of a game, and one with a missing manual on a phone](docs/images/game.webp)
