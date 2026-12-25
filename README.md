@@ -58,22 +58,22 @@ Pick what you have:
 
 | You have… | How to install it |
 |---|---|
-| 🪟 **A Windows PC** | Download [Boxspine.exe](https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe) and double-click it ([details](docs/install.md#on-a-windows-pc)) |
-| 📦 **Proxmox (LXC container)** | [Directly in a container, without Docker](docs/install.md#without-docker) |
-| 🐧 **Linux: Debian, Ubuntu…** | [Without Docker](docs/install.md#without-docker), or [with Docker](docs/install.md#with-the-command-line) |
-| 🐳 **Docker** | [A few commands to copy](docs/install.md#with-the-command-line) |
-| 🗄️ **A NAS: Synology, Portainer…** | [Paste one file, no command line](docs/install.md#without-the-command-line) |
-| 🍓 **A Raspberry Pi** (64-bit system) | [With Docker](docs/install.md#with-the-command-line) |
-| ☁️ **A rented server (VPS)** | [With HTTPS, opens from anywhere](docs/install.md#on-a-vps) |
+| 🪟 **A Windows PC** | Download [Boxspine.exe](https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe) and double-click it ([details](docs/windows.md)) |
+| 📦 **Proxmox (LXC container)** | [Directly in a container, without Docker](docs/proxmox.md) |
+| 🐧 **Linux: Debian, Ubuntu…** | [Without Docker](docs/linux.md), or [with Docker](docs/docker.md) |
+| 🐳 **Docker** | [A few commands to copy](docs/docker.md) |
+| 🗄️ **A NAS: Synology, Portainer…** | [Paste one file, no command line](docs/nas.md) |
+| 🍓 **A Raspberry Pi** (64-bit system) | [With Docker](docs/docker.md) |
+| ☁️ **A rented server (VPS)** | [With HTTPS, opens from anywhere](docs/vps.md) |
 
 **Never done this before?**<br>
 Follow the [step-by-step guide](docs/install.md), from scratch.
 
 **What does it need?**<br>
-1 core, 512 MB of memory and 8 GB of disk are plenty, for about 13,000 games ([recommended specs](docs/install.md#recommended-specs)).
+1 core, 512 MB of memory and 8 GB of disk are plenty, for about 13,000 games ([recommended specs](docs/specs.md)).
 
 **Want to open it away from home?**<br>
-Use a [personal VPN](docs/install.md#away-from-home), or install it on a [VPS](docs/install.md#on-a-vps).
+Use a [personal VPN](docs/away.md), or install it on a [VPS](docs/vps.md).
 
 ## Covers
 

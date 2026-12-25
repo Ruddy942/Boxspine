@@ -58,22 +58,22 @@ Choisis selon ce que tu as :
 
 | Tu as… | Comment l'installer |
 |---|---|
-| 🪟 **Un PC Windows** | Télécharge [Boxspine.exe](https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe) et double-clique dessus ([détails](docs/install.fr.md#sur-un-pc-windows)) |
-| 📦 **Proxmox (conteneur LXC)** | [Directement dans un conteneur, sans Docker](docs/install.fr.md#sans-docker) |
-| 🐧 **Linux : Debian, Ubuntu…** | [Sans Docker](docs/install.fr.md#sans-docker), ou [avec Docker](docs/install.fr.md#en-ligne-de-commande) |
-| 🐳 **Docker** | [Quelques commandes à copier](docs/install.fr.md#en-ligne-de-commande) |
-| 🗄️ **Un NAS : Synology, Portainer…** | [Un fichier à coller, sans ligne de commande](docs/install.fr.md#sans-ligne-de-commande) |
-| 🍓 **Un Raspberry Pi** (système 64 bits) | [Avec Docker](docs/install.fr.md#en-ligne-de-commande) |
-| ☁️ **Un serveur loué (VPS)** | [En HTTPS, ouvert de partout](docs/install.fr.md#sur-un-vps) |
+| 🪟 **Un PC Windows** | Télécharge [Boxspine.exe](https://github.com/Ruddy942/Boxspine/releases/latest/download/Boxspine.exe) et double-clique dessus ([détails](docs/windows.fr.md)) |
+| 📦 **Proxmox (conteneur LXC)** | [Directement dans un conteneur, sans Docker](docs/proxmox.fr.md) |
+| 🐧 **Linux : Debian, Ubuntu…** | [Sans Docker](docs/linux.fr.md), ou [avec Docker](docs/docker.fr.md) |
+| 🐳 **Docker** | [Quelques commandes à copier](docs/docker.fr.md) |
+| 🗄️ **Un NAS : Synology, Portainer…** | [Un fichier à coller, sans ligne de commande](docs/nas.fr.md) |
+| 🍓 **Un Raspberry Pi** (système 64 bits) | [Avec Docker](docs/docker.fr.md) |
+| ☁️ **Un serveur loué (VPS)** | [En HTTPS, ouvert de partout](docs/vps.fr.md) |
 
 **Tu n'as jamais fait ça ?**<br>
 Suis le [guide pas à pas](docs/install.fr.md), en partant de zéro.
 
 **Que faut-il comme machine ?**<br>
-1 cœur, 512 Mo de mémoire et 8 Go de disque suffisent largement, pour environ 13 000 jeux ([configuration conseillée](docs/install.fr.md#configuration-conseillée)).
+1 cœur, 512 Mo de mémoire et 8 Go de disque suffisent largement, pour environ 13 000 jeux ([configuration conseillée](docs/specs.fr.md)).
 
 **Tu veux l'ouvrir hors de chez toi ?**<br>
-Utilise un [VPN personnel](docs/install.fr.md#hors-de-chez-toi), ou installe-le sur un [VPS](docs/install.fr.md#sur-un-vps).
+Utilise un [VPN personnel](docs/away.fr.md), ou installe-le sur un [VPS](docs/vps.fr.md).
 
 ## Jaquettes
 

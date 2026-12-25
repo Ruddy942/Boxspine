@@ -1,5 +1,5 @@
 # Boxspine on a VPS, with its own HTTPS address.
-# Steps: docs/install.md, "On a VPS"
+# Steps: docs/vps.md
 services:
   boxspine:
     image: ghcr.io/ruddy942/boxspine:latest
