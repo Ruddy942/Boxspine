@@ -13,6 +13,12 @@ Like the one in your living room: every spine takes the colors of its cover, wit
 
 ![Close-up of the shelf](docs/images/shelf.webp)
 
+## Or all your covers at a glance
+
+One button switches between the shelf and the covers. Every game with its cover and its console, sorted by series, by year or by rating. Spot what's finished, what's waiting, and what you lent to a friend.
+
+![All the covers of a collection](docs/images/covers.webp)
+
 ## All your consoles and accessories
 
 ![Consoles on a computer, accessories on a phone](docs/images/consoles.webp)
@@ -20,12 +26,6 @@ Like the one in your living room: every spine takes the colors of its cover, wit
 - **PlayStation, Nintendo, Xbox, Sega and PC**: 29 consoles are ready to use, from the NES to the Switch 2.
 - **Neo Geo, Atari, PC Engine…**: type the name in Settings, and the console is added, with its covers.
 - **More than 150 photos** of consoles and accessories are included.
-
-## Or all your covers at a glance
-
-One button switches between the shelf and the covers. Every game with its cover and its console, sorted by series, by year or by rating. Spot what's finished, what's waiting, and what you lent to a friend.
-
-![All the covers of a collection](docs/images/covers.webp)
 
 ## Every game has its page
 

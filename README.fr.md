@@ -13,6 +13,12 @@ Comme celle de ton salon : chaque tranche prend les couleurs de sa jaquette, ave
 
 ![Gros plan sur l'étagère](docs/images/shelf.webp)
 
+## Ou toutes tes jaquettes d'un coup d'œil
+
+Un bouton passe de l'étagère aux jaquettes. Chaque jeu avec sa jaquette et sa console, trié par licence, par année ou par note. Repère ce qui est fini, ce qui attend et ce que tu as prêté.
+
+![Toutes les jaquettes d'une collection](docs/images/covers.webp)
+
 ## Toutes tes consoles et tous tes accessoires
 
 ![Les consoles sur ordinateur et les accessoires sur téléphone](docs/images/consoles.webp)
@@ -20,12 +26,6 @@ Comme celle de ton salon : chaque tranche prend les couleurs de sa jaquette, ave
 - **PlayStation, Nintendo, Xbox, Sega et PC** : 29 consoles sont prêtes à l'emploi, de la NES à la Switch 2.
 - **Neo Geo, Atari, PC Engine…** : tape le nom dans les Réglages et la console s'ajoute, avec ses jaquettes.
 - **Plus de 150 photos** de consoles et d'accessoires sont fournies.
-
-## Ou toutes tes jaquettes d'un coup d'œil
-
-Un bouton passe de l'étagère aux jaquettes. Chaque jeu avec sa jaquette et sa console, trié par licence, par année ou par note. Repère ce qui est fini, ce qui attend et ce que tu as prêté.
-
-![Toutes les jaquettes d'une collection](docs/images/covers.webp)
 
 ## Chaque jeu a sa page
 
