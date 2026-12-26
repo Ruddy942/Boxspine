@@ -7,7 +7,7 @@ Boxspine est léger : un Raspberry Pi ou un vieux PC suffit largement.
 | | Ce qu'il consomme vraiment | Conseillé |
 |---|---|---|
 | **Processeur** | presque rien | 1 cœur |
-| **Mémoire** | 40 Mo, jusqu'à 200 Mo quand il traite une très grosse photo | 512 Mo |
+| **Mémoire** | 40 Mo au démarrage, environ 125 Mo à l'usage, jusqu'à 200 Mo quand il traite une très grosse photo | 512 Mo |
 | **Disque** | 1 Go, avec le système et 300 jeux | 8 Go |
 
 Mesuré sur un conteneur Debian avec 300 jeux, jaquettes et captures d'écran comprises.

@@ -7,7 +7,7 @@ Boxspine is light: a Raspberry Pi or an old PC is plenty.
 | | What it really uses | Recommended |
 |---|---|---|
 | **Processor** | almost nothing | 1 core |
-| **Memory** | 40 MB, up to 200 MB while it handles a very large photo | 512 MB |
+| **Memory** | 40 MB at startup, about 125 MB in use, up to 200 MB while it handles a very large photo | 512 MB |
 | **Disk** | 1 GB, with the system and 300 games | 8 GB |
 
 Measured on a Debian container with 300 games, covers and screenshots included.
