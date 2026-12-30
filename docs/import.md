@@ -35,6 +35,6 @@ An **Excel (`.xlsx`)** or **CSV** file (Google Sheets, LibreOffice, Numbers: "Ex
 | List | List, Wishlist | Collection or Wishlist |
 | Type | Type, Category | Game, Console, Accessory |
 | Format | Format | Physical, Digital |
-| Others | Release year, Genre, Developer, Publisher, Series, Hours, Quantity, Barcode, Notes | |
+| Others | Release year, Genre, Developer, Publisher, Series, Hours, Quantity, Barcode, Notes, Tags | |
 
 The "List only, for Excel" file exported by Boxspine can be imported back as it is.

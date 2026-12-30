@@ -51,7 +51,7 @@ try:
 except ImportError:  # l'appli marche sans, la lecture sur photo est juste indisponible
     zxingcpp = None
 
-VERSION = "1.2.2"  # le numéro de l'étiquette git, sans le v
+VERSION = "1.3.0"  # le numéro de l'étiquette git, sans le v
 RELEASES = "https://api.github.com/repos/Ruddy942/Boxspine/releases/latest"
 DATA = Path(os.environ.get("DATA_DIR", "/data"))
 HOST = os.environ.get("HOST", "0.0.0.0")
@@ -115,7 +115,7 @@ CHOICES = {
     "avancement": {"a_faire", "en_cours", "fini", "abandonne"},
 }
 TEXTS = {"titre": 200, "edition": 100, "code_barres": 20, "prete_a": 80, "genre": 200,
-         "developpeur": 150, "editeur": 150, "notes": 5000, "licence": 80}
+         "developpeur": 150, "editeur": 150, "notes": 5000, "licence": 80, "etiquettes": 200}
 DATES = ("date_achat", "prete_le", "fini_le")
 FIELDS = [*CHOICES, *TEXTS, *DATES, "console_id", "boite", "notice", "hs", "prix", "note", "annee", "quantite", "duree"]
 FIELD_NAMES = {"quantite": "Nombre", "duree": "Durée", "prix": "Prix payé", "note": "Note", "annee": "Année de sortie", "console_id": "Console"}
@@ -156,6 +156,7 @@ def prepare():
         con.executescript(SCHEMA)
         present = {r["name"] for r in con.execute("PRAGMA table_info(objets)")}
         for name, kind in {**PRESENTATION, "licence": "TEXT NOT NULL DEFAULT ''",
+                           "etiquettes": "TEXT NOT NULL DEFAULT ''",
                            "quantite": "INTEGER NOT NULL DEFAULT 1", "duree": "REAL",
                            "hs": "INTEGER NOT NULL DEFAULT 0", "profil": "INTEGER NOT NULL DEFAULT 1",
                            "fini_le": "TEXT NOT NULL DEFAULT ''"}.items():
@@ -407,6 +408,9 @@ def clean(data):
             out[key] = str(data[key] or "").strip()[:size]
     if "genre" in out:  # toujours enregistrés en français, l'écran les traduit
         out["genre"] = ", ".join(GENRE_NAMES.get(normal(g), g.strip()) for g in out["genre"].split(",") if g.strip())
+    if "etiquettes" in out:  # séparées par des virgules, sans doublon
+        uniques = {e.strip().lower(): e.strip() for e in reversed(out["etiquettes"].split(",")) if e.strip()}
+        out["etiquettes"] = ", ".join(reversed(list(uniques.values())))
     for key in DATES:
         if key in data:
             value = str(data[key] or "")
@@ -453,8 +457,30 @@ def without_profile(row):
     return {k: row[k] for k in row.keys() if k != "profil"}
 
 
+def retirer_envies(con, item_id):
+    """Ce qui entre dans la collection quitte la liste d'envies : même titre (ou même fiche IGDB), même console."""
+    neuf = get_item(con, item_id)
+    if neuf["liste"] != "collection":
+        return []
+    titre = lambda t: re.sub(r"[^a-z0-9]", "", normal(t))
+    envies = [dict(r) for r in con.execute("SELECT * FROM objets WHERE profil=? AND liste='envie' AND type=? AND console_id=?",
+                                           (moi(), neuf["type"], neuf["console_id"]))
+              if titre(r["titre"]) == titre(neuf["titre"]) or (neuf["igdb_id"] and r["igdb_id"] == neuf["igdb_id"])]
+    for envie in envies:
+        # La jaquette, les notes et les étiquettes de l'envie suivent le jeu s'il n'en a pas
+        repris = {k: envie[k] for k in ("jaquette", "notes", "etiquettes") if envie[k] and not neuf[k]}
+        if repris:
+            con.execute(f"UPDATE objets SET {','.join(f'{k}=?' for k in repris)} WHERE id=?", [*repris.values(), item_id])
+            neuf.update(repris)
+        con.execute("DELETE FROM objets WHERE id=?", (envie["id"],))
+        for name in [envie["jaquette"] if envie["jaquette"] != neuf["jaquette"] else "", *json.loads(envie["images"] or "[]")]:
+            remove_file(name)
+    return [e["id"] for e in envies]
+
+
 def save_item(data, item_id=None):
     fields = clean(data)
+    retirees = []
     with base() as con:
         if item_id is None:
             if not fields.get("titre") or not fields.get("console_id"):
@@ -463,6 +489,7 @@ def save_item(data, item_id=None):
             names = ",".join(fields)
             cur = con.execute(f"INSERT INTO objets({names}) VALUES ({','.join('?' * len(fields))})", list(fields.values()))
             item_id = cur.lastrowid
+            retirees = retirer_envies(con, item_id)
         else:
             old = get_item(con, item_id)
             if any(k in fields and fields[k] != old[k] for k in ("titre", "console_id", "type", "igdb_id", "modele")):
@@ -478,7 +505,7 @@ def save_item(data, item_id=None):
         item = get_item(con, item_id)
     if item["igdb_id"] and item["duree"] is None and not item["duree_le"]:
         threading.Thread(target=fill_durations, daemon=True).start()
-    return item
+    return {**item, "envies_retirees": retirees} if retirees else item
 
 
 def delete_item(item_id):
@@ -511,7 +538,7 @@ def stats():
 EXPORT_EN = {
     "titre": "Title", "console": "Console", "type": "Type", "liste": "List", "format": "Format", "etat": "Condition", "avancement": "Status",
     "edition": "Edition", "code_barres": "Barcode", "prete_a": "Lent to", "genre": "Genre", "developpeur": "Developer", "editeur": "Publisher",
-    "notes": "Notes", "licence": "Series", "date_achat": "Purchase date", "prete_le": "Lent on", "fini_le": "Date finished", "boite": "Box",
+    "notes": "Notes", "licence": "Series", "etiquettes": "Tags", "date_achat": "Purchase date", "prete_le": "Lent on", "fini_le": "Date finished", "boite": "Box",
     "notice": "Manual", "hs": "Broken", "prix": "Price", "note": "Rating", "annee": "Year", "quantite": "Quantity", "duree": "Hours", "ajoute_le": "Added on",
 }
 VALUES_EN = {
@@ -611,7 +638,8 @@ def add_list(data):
     try:
         with base() as con:
             ids = [con.execute(f"INSERT INTO objets({','.join(f)}) VALUES ({','.join('?' * len(f))})", list(f.values())).lastrowid for f in ready]
-            return {"objets": [get_item(con, i) for i in ids]}
+            retirees = [e for i in ids for e in retirer_envies(con, i)]
+            return {"objets": [get_item(con, i) for i in ids if i not in retirees], "envies_retirees": retirees}
     except sqlite3.IntegrityError:
         raise Refus("Choisis une console.") from None
 

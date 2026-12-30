@@ -85,6 +85,7 @@ const heures = (h) => `${h < 1.5 ? 1 : Math.round(h).toLocaleString(REGION)}\u00
 // Nombre tapé dans la fiche : en anglais, « 1,234 » veut dire mille deux cent trente-quatre
 const lireNombre = (texte) => { const s = texte.replace(/[\sh\p{Sc}]/gu, ""); return (LANGUE === "en" ? s.replace(/,(?=\d{3}(\D|$))/g, "") : s).replace(",", "."); };
 // Les genres d'IGDB sont enregistrés en français, quelle que soit la langue
+const etiquettesDe = (o) => (o.etiquettes ?? "").split(",").map((e) => e.trim()).filter(Boolean);
 const genresDe = (o) => o.genre.split(",").map((g) => g.trim()).filter(Boolean);
 const genresVus = (o) => genresDe(o).map((g) => t(g)).join(", ");
 const consoleDe = (o) => etat.consoles.find((c) => c.id === o.console_id) ?? { court: "?", nom: "?" };
@@ -131,6 +132,10 @@ async function api(url, methode = "GET", corps) {
   } catch { throw new Error(t("Connexion impossible. Vérifie ton réseau.")); }
   const data = await r.json().catch(() => ({}));
   if (r.status === 401) choisirProfil();
+  if (data.envies_retirees?.length) {
+    etat.objets = etat.objets.filter((o) => !data.envies_retirees.includes(o.id));
+    setTimeout(() => message(t("Retiré de tes envies")), 1800);
+  }
   if (!r.ok) throw new Error(data.modele ? t(data.modele, Object.fromEntries(Object.entries(data.valeurs).map(([k, v]) => [k, t(String(v))]))) : t(data.erreur ?? "Quelque chose n'a pas marché. Réessaie."));
   return data;
 }
@@ -255,16 +260,160 @@ function tranche(o) {
   else if (art) art.addEventListener("load", () => { couleurs.set(o.jaquette, couleurDos(art)); peindre(); }, { once: true });
   return n;
 }
+// Pour les idées cadeaux : la liste d'envies en texte, rangée par console
+function texteEnvies(objets) {
+  const groupes = new Map();
+  for (const o of objets) {
+    const nom = o.console_id ? consoleDe(o).nom : t("Autres");
+    groupes.set(nom, [...groupes.get(nom) ?? [], `- ${o.titre}${o.edition ? ` (${o.edition})` : ""}`]);
+  }
+  return [t("Ma liste d'envies"), ...[...groupes].map(([nom, lignes]) => `\n${nom}\n${lignes.join("\n")}`)].join("\n");
+}
+function copier(texte) {
+  if (navigator.clipboard) return navigator.clipboard.writeText(texte);
+  // Sans HTTPS, le presse-papiers moderne n'existe pas
+  const zone = el("textarea", { class: "cache" });
+  zone.value = texte; document.body.append(zone); zone.select();
+  const fait = document.execCommand("copy");
+  zone.remove();
+  return fait ? Promise.resolve() : Promise.reject(new Error("copie"));
+}
+// En image, les envies sont montrées de face : la personne qui offre doit reconnaître la boîte
+async function imageEnvies(objets) {
+  const L = 1200, marge = 48, colonnes = 4, ecart = 28, l = (L - 2 * marge - (colonnes - 1) * ecart) / colonnes, h = Math.round(l * 1.3), pas = h + 108, entete = 130;
+  const police = getComputedStyle(document.body).getPropertyValue("--din"), teinte = (nom) => getComputedStyle(document.documentElement).getPropertyValue(nom).trim();
+  const charger = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+  const jaquettes = await Promise.all(objets.map((o) => o.jaquette ? charger(`/jaquettes/${o.jaquette}`) : null));
+  const H = entete + Math.ceil(objets.length / colonnes) * pas + 60, echelle = Math.min(1, 16000 / H), toile = document.createElement("canvas");
+  toile.width = L * echelle; toile.height = H * echelle;
+  const c = toile.getContext("2d");
+  c.scale(echelle, echelle);
+  c.fillStyle = teinte("--fond"); c.fillRect(0, 0, L, H);
+  c.fillStyle = teinte("--texte"); c.font = `700 52px ${police}`; c.fillText(t("Ma liste d'envies"), marge, 82);
+  // Coupe un texte trop large, avec des points de suspension
+  const couper = (texte) => {
+    if (c.measureText(texte).width <= l) return texte;
+    while (texte.length > 1 && c.measureText(`${texte}…`).width > l) texte = texte.slice(0, -1);
+    return `${texte.trim()}…`;
+  };
+  objets.forEach((o, i) => {
+    const x = marge + (i % colonnes) * (l + ecart), y = entete + Math.floor(i / colonnes) * pas, img = jaquettes[i];
+    c.fillStyle = teinte("--plan"); c.fillRect(x, y, l, h);
+    if (img) {
+      const k = Math.min(l / img.width, h / img.height);
+      c.drawImage(img, x + (l - img.width * k) / 2, y + (h - img.height * k) / 2, img.width * k, img.height * k);
+    }
+    c.fillStyle = teinte("--texte"); c.font = `600 22px ${police}`;
+    const mots = o.titre.split(" "), lignes = [mots.shift()];
+    for (const mot of mots) {
+      if (lignes.length > 1 || c.measureText(`${lignes[0]} ${mot}`).width <= l) lignes[lignes.length - 1] += ` ${mot}`;
+      else lignes.push(mot);
+    }
+    lignes.forEach((ligne, n) => c.fillText(couper(ligne), x, y + h + 30 + n * 25));
+    c.fillStyle = teinte("--doux"); c.font = `600 19px ${police}`;
+    if (o.console_id) c.fillText(couper(consoleDe(o).nom), x, y + h + 86);
+  });
+  return new Promise((ok) => toile.toBlob(ok, "image/png"));
+}
+// L'étagère affichée (filtres et tri compris) dessinée dans une image, pour la montrer
+async function imageEtagere(objets) {
+  const L = 1600, marge = 48, haut = 280, pas = haut + 30, entete = 130, pied = 70, police = getComputedStyle(document.body).getPropertyValue("--din");
+  const teinte = (nom) => getComputedStyle(document.documentElement).getPropertyValue(nom).trim();
+  const charger = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+  const jaquettes = [];
+  for (let i = 0; i < objets.length; i += 24) jaquettes.push(...await Promise.all(objets.slice(i, i + 24).map((o) => o.jaquette ? charger(`/jaquettes/${o.jaquette}`) : null)));
+  // La place de chaque tranche, rangée après rangée
+  const places = [];
+  let x = marge, rang = 0;
+  const lettres = reperes(objets);
+  objets.forEach((o, i) => {
+    const l = o.titre.length > 46 ? 62 : o.titre.length > 23 ? 50 : 38, plaque = lettres[i] ? (lettres[i].length > 1 ? 66 : 44) : 0;
+    // La lettre reste sur la même planche que son premier jeu
+    if (x + (plaque && plaque + 15) + l > L - marge) { x = marge; rang++; }
+    if (plaque) { if (x > marge) x += 12; places.push({ x, y: entete + rang * pas, l: plaque, lettre: lettres[i] }); x += plaque + 3; }
+    places.push({ x, y: entete + rang * pas, l, o });
+    x += l + 3;
+  });
+  const H = entete + (rang + 1) * pas + pied, echelle = Math.min(1, 16000 / H), toile = document.createElement("canvas");
+  toile.width = L * echelle; toile.height = H * echelle;
+  const c = toile.getContext("2d");
+  c.scale(echelle, echelle);
+  c.fillStyle = teinte("--fond"); c.fillRect(0, 0, L, H);
+  c.fillStyle = teinte("--texte"); c.textBaseline = "alphabetic";
+  c.font = `700 52px ${police}`; c.fillText(t({ envie: "Envies", pretes: "Prêtés", incomplets: "Incomplets" }[etat.onglet] ?? "Mes jeux"), marge, 82);
+  c.textAlign = "right"; c.fillStyle = teinte("--doux"); c.font = `600 30px ${police}`; c.fillText(pluriel(total(objets), "jeu", "jeux"), L - marge, 82); c.textAlign = "left";
+  for (let r = 0; r <= rang; r++) {
+    c.fillStyle = teinte("--creux"); c.fillRect(marge - 16, entete + r * pas - 10, L - 2 * marge + 32, haut + 10);
+    c.fillStyle = teinte("--trait"); c.fillRect(marge - 16, entete + r * pas + haut, L - 2 * marge + 32, 14);
+  }
+  // La couleur de chaque console vient de la feuille de style
+  const bandes = new Map();
+  const bande = (o) => {
+    if (!bandes.has(o.console_id)) {
+      const essai = bandeau({}, consoleDe(o));
+      essai.hidden = true; document.body.append(essai);
+      const s = getComputedStyle(essai);
+      bandes.set(o.console_id, [s.backgroundColor, s.color]); essai.remove();
+    }
+    return bandes.get(o.console_id);
+  };
+  let i = -1;
+  places.forEach(({ x, y, l, o, lettre }) => {
+    if (lettre) {
+      c.fillStyle = teinte("--trait"); c.fillRect(x, y, l, haut);
+      c.fillStyle = teinte("--fort"); c.fillRect(x, y, l, 48);
+      c.fillStyle = teinte("--sur-fort"); c.font = `700 ${lettre.length > 1 ? 21 : 30}px ${police}`; c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText(lettre, x + l / 2, y + 26); c.textAlign = "left";
+      return;
+    }
+    i++;
+    const img = jaquettes[i], art = img ? 80 : 0, court = consoleDe(o).court;
+    const [fond, clair] = img ? couleurDos(img) : ["#33353c", false], [couleur, encre] = bande(o);
+    c.fillStyle = fond; c.fillRect(x, y, l, haut);
+    c.fillStyle = couleur; c.fillRect(x, y, l, 24);
+    c.fillStyle = encre; c.font = `700 12px ${police}`; c.textAlign = "center"; c.textBaseline = "middle";
+    if (court.length <= 6) c.fillText(court, x + l / 2, y + 13, l - 4);
+    c.textAlign = "left";
+    if (img) {
+      const k = Math.max(l / img.width, art / img.height), w = l / k, h = art / k;
+      c.drawImage(img, (img.width - w) / 2, (img.height - h) * 0.3, w, h, x, y + haut - art, l, art);
+    }
+    // Le titre, écrit de haut en bas, sur autant de lignes que la tranche le permet
+    const long = haut - 24 - art - 16, max = l > 56 ? 3 : l > 44 ? 2 : 1, lignes = [""];
+    c.font = `600 16px ${police}`;
+    for (const mot of o.titre.split(" ")) {
+      const suite = lignes.at(-1) ? `${lignes.at(-1)} ${mot}` : mot;
+      if (c.measureText(suite).width <= long || !lignes.at(-1)) lignes[lignes.length - 1] = suite;
+      else lignes.push(mot);
+    }
+    if (lignes.length > max) lignes.splice(max - 1, lignes.length, `${lignes.slice(max - 1).join(" ")}`);
+    let fin = lignes.at(-1);
+    while (fin.length > 1 && c.measureText(fin === lignes.at(-1) ? fin : `${fin}…`).width > long) fin = fin.slice(0, -1);
+    if (fin !== lignes.at(-1)) lignes[lignes.length - 1] = `${fin.trim()}…`;
+    c.save(); c.translate(x + l / 2, y + 34); c.rotate(Math.PI / 2);
+    c.fillStyle = clair ? "#17181b" : "#fff";
+    lignes.forEach((ligne, n) => c.fillText(ligne, 0, (n - (lignes.length - 1) / 2) * 17));
+    c.restore();
+  });
+  c.textBaseline = "alphabetic"; c.fillStyle = teinte("--doux"); c.font = `600 24px ${police}`;
+  c.fillText("Boxspine · github.com/Ruddy942/Boxspine", marge, H - 28);
+  return new Promise((ok) => toile.toBlob(ok, "image/png"));
+}
 // Des intercalaires entre les lettres ou les années, comme dans un magasin
-function etagere(objets) {
+function reperes(objets) {
   const tri = $("#tri").value, infos = tri === "licence" && classer(etat.objets);
   const repere = tri === "annee" ? (o) => String(o.annee ?? "?") : tri === "titre" || infos ? (o) => { const l = simple(infos && infos.get(o.id)?.licence || o.titre).replace(/[^a-z0-9]/g, "")[0] ?? "#"; return /\d/.test(l) ? "#" : l.toUpperCase(); } : null;
   let dernier = null;
-  return objets.flatMap((o) => {
+  // La lettre ou l'année à poser devant chaque jeu, seulement quand elle change
+  return objets.map((o) => {
     const r = repere?.(o), nouveau = repere && r !== dernier;
     dernier = r;
-    return nouveau && objets.length > 12 ? [el("span", { class: "debut" }, el("span", { class: `repere${r.length > 1 ? " long" : ""}`, "aria-hidden": "true" }, r), tranche(o))] : [tranche(o)];
+    return nouveau && objets.length > 12 ? r : null;
   });
+}
+function etagere(objets) {
+  const lettres = reperes(objets);
+  return objets.map((o, i) => lettres[i] ? el("span", { class: "debut" }, el("span", { class: `repere${lettres[i].length > 1 ? " long" : ""}`, "aria-hidden": "true" }, lettres[i]), tranche(o)) : tranche(o));
 }
 // Tri par licence : les licences par ordre alphabétique, puis dedans les sous-séries (Black Ops, Modern Warfare…)
 // dans l'ordre de leur premier jeu, puis les jeux par année. La licence est devinée d'après le titre,
@@ -357,7 +506,7 @@ const surStats = () => location.hash === "#/stats" || Boolean(anneeVue());
 function onglets() {
   const barre = $("#onglets"), glisse = barre.scrollLeft;
   barre.replaceChildren(...ONGLETS.map(([id, nom, test]) => el("button", { type: "button", class: `o-${id}`, "aria-label": `${nom} (${total(etat.objets.filter(test))})`, "aria-current": !surStats() && etat.onglet === id && "page",
-    onclick: () => { etat.onglet = id; etat.genre = ""; etat.precis = etat.format = null; etat.choix.clear(); etat.avancement = null; versListe(); afficher(); } }, icone(ICONES[id]), el("small", {}, String(total(etat.objets.filter(test)))))),
+    onclick: () => { etat.onglet = id; etat.genre = etat.etiquette = ""; etat.precis = etat.format = null; etat.choix.clear(); etat.avancement = null; versListe(); afficher(); } }, icone(ICONES[id]), el("small", {}, String(total(etat.objets.filter(test)))))),
     el("button", { type: "button", class: "o-stats", "aria-label": t("Statistiques"), "aria-current": surStats() && "page", onclick: () => { location.hash = "#/stats"; } }, icone(ICONES.stats)));
   const actif = $("[aria-current]", barre);
   barre.scrollLeft = Math.min(actif.offsetLeft - 8, Math.max(glisse, actif.offsetLeft + actif.offsetWidth + 8 - barre.clientWidth));
@@ -410,13 +559,19 @@ function afficher() {
   $("#genre").value = etat.genre;
   $("#genre").hidden = genres.length < 2;
   $("#genre").classList.toggle("actif", Boolean(etat.genre));
+  const etiquettes = [...new Set(dansOnglet.flatMap(etiquettesDe))].sort((a, b) => a.localeCompare(b, LANGUE));
+  if (!etiquettes.includes(etat.etiquette)) etat.etiquette = "";
+  $("#etiquette").replaceChildren(el("option", { value: "" }, t("Étiquette")), ...etiquettes.map((e) => el("option", { value: e }, `${e} (${surConsoles.filter((o) => etiquettesDe(o).includes(e)).length})`)));
+  $("#etiquette").value = etat.etiquette;
+  $("#etiquette").hidden = !etiquettes.length;
+  $("#etiquette").classList.toggle("actif", Boolean(etat.etiquette));
 
   // Filtre venu des stats (une année, une licence) : un clic dessus l'enlève
   $("#precis").replaceChildren(...(etat.precis ? [el("button", { type: "button", "aria-label": t("Enlever le filtre {nom}", { nom: etat.precis.nom }), onclick: () => { etat.precis = null; afficher(); } }, etat.precis.nom, icone("M7 7l10 10M17 7 7 17"))] : []));
 
   const q = simple($("#q").value.trim());
-  const trouves = surConsoles.filter((o) => (!etat.genre || genresDe(o).includes(etat.genre))
-    && (!q || simple([o.titre, o.edition, genresVus(o), o.developpeur, o.editeur, o.code_barres, o.prete_a].join(" ")).includes(q)));
+  const trouves = surConsoles.filter((o) => (!etat.genre || genresDe(o).includes(etat.genre)) && (!etat.etiquette || etiquettesDe(o).includes(etat.etiquette))
+    && (!q || simple([o.titre, o.edition, genresVus(o), o.developpeur, o.editeur, o.code_barres, o.prete_a, o.etiquettes].join(" ")).includes(q)));
   const etapes = $("#filtre-avancement"), marques = new Set(surConsoles.map((o) => marque(consoleDe(o)))), style = marques.size === 1 ? [...marques][0] : "neutre";  // plusieurs marques affichées : aucun bouton n'irait à toutes
   etapes.hidden = $("#hasard").hidden = etat.onglet !== "collection";
   etapes.replaceChildren(...Object.entries(LIBELLES).map(([cle, nom]) => el("button", { type: "button", class: `${cle} b-${style}`, title: nom, "aria-pressed": String(etat.avancement === cle),
@@ -435,6 +590,9 @@ function afficher() {
   $("#affichage").replaceChildren(icone(debout ? ICONES.jaquettes : ICONES.etagere));
   $("#grille").className = debout ? "etagere" : "grille";
   $("#grille").replaceChildren(...(debout ? etagere(vus) : vus.map((o) => carte(o))));
+  etat.vus = vus;
+  $("#partager").hidden = !possible || !vus.length;
+  $("#texte-envies").hidden = etat.onglet !== "envie" || !vus.length;
   $(".barre").hidden = !dansOnglet.length;
   const vide = $("#vide");
   vide.hidden = vus.length > 0;
@@ -570,11 +728,23 @@ function ouvrir(o, defauts = {}) {
   $("#supprimer").hidden = !o;
   $("#supprimer").textContent = t("Supprimer");
   $("#form-erreur").textContent = "";
+  proposerEtiquettes();
   fermerResultats();
   adapter();
   apercu();
   fenetre($("#fiche"));
   $("#fiche .corps").scrollTop = 0;
+}
+// Les étiquettes déjà utilisées, avec quelques idées : un clic les ajoute ou les retire
+function proposerEtiquettes() {
+  const choisies = etiquettesDe({ etiquettes: form.etiquettes.value }), pareil = (a) => (b) => a.toLowerCase() === b.toLowerCase();
+  const toutes = [...etat.objets.flatMap(etiquettesDe), ...choisies, t("Coup de cœur"), t("À revendre"), t("À tester")];
+  const uniques = toutes.filter((e, i) => toutes.findIndex(pareil(e)) === i);
+  $("#etiquettes-idees").replaceChildren(...uniques.map((e) => el("button", { type: "button", "aria-pressed": String(choisies.some(pareil(e))), onclick: () => {
+    const actuelles = etiquettesDe({ etiquettes: form.etiquettes.value });
+    form.etiquettes.value = (actuelles.some(pareil(e)) ? actuelles.filter((x) => !pareil(e)(x)) : [...actuelles, e]).join(", ");
+    proposerEtiquettes();
+  } }, e)));
 }
 function nouveau() {
   ouvrir(null, { type: { consoles: "console", accessoires: "accessoire" }[etat.onglet] ?? "jeu", liste: etat.onglet === "envie" ? "envie" : "collection", console_id: etat.choix.size === 1 ? [...etat.choix][0] : null });
@@ -863,7 +1033,7 @@ function presenter(o) {
     [t("Console"), c.nom], [t("Année de sortie"), o.annee], [t("Genre"), jeu && genresVus(o)], [t("Durée"), jeu && o.duree && t("Environ {duree}", { duree: heures(o.duree) })], [t("Développeur"), jeu && o.developpeur], [t("Éditeur"), jeu && o.editeur],
   ];
   const exemplaire = [
-    [t("Format"), jeu && (o.format === "numerique" ? t("Numérique") : t("Physique"))], [t("Édition"), o.edition], [t("État"), ETATS[o.etat]],
+    [t("Format"), jeu && (o.format === "numerique" ? t("Numérique") : t("Physique"))], [t("Édition"), o.edition], [t("Étiquettes"), etiquettesDe(o).join(", ")], [t("État"), ETATS[o.etat]],
     [t("Contenu"), !(jeu && o.format === "numerique") && t(o.boite && o.notice ? "Boîte et notice" : o.boite ? "Boîte, sans notice" : o.notice ? "Notice, sans boîte" : "Sans boîte ni notice") + (o.hs ? `, ${minuscule(enPanne(o))}` : "")],
     [t("Prix payé"), o.prix != null && argent(o.prix)], [t("Acheté le"), o.date_achat && date(o.date_achat)],
     [t("Prêté à"), o.prete_a && (o.prete_le ? t("{nom}, le {date}", { nom: o.prete_a, date: date(o.prete_le) }) : o.prete_a)], [t("Fini le"), jeu && o.fini_le && date(o.fini_le)], [t("Ma note"), jeu && o.note != null && t("{n} sur 10", { n: o.note })], [t("Code-barres"), o.code_barres],
@@ -1564,7 +1734,24 @@ for (const d of ["#profil", "#reglages"]) $(d).addEventListener("close", () => {
 document.querySelectorAll("[data-fermer]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
 $("#q").addEventListener("input", () => { versListe(); afficher(); });
 $("#tri").addEventListener("input", () => { etat.inverse = false; afficher(); });
+form.etiquettes.addEventListener("input", proposerEtiquettes);
+$("#etiquette").addEventListener("change", (e) => { etat.etiquette = e.target.value; afficher(); });
 $("#genre").addEventListener("change", (e) => { etat.genre = e.target.value; afficher(); });
+$("#partager").addEventListener("click", async (e) => {
+  const bouton = e.currentTarget;
+  bouton.disabled = true;
+  try {
+    const image = await (etat.onglet === "envie" ? imageEnvies : imageEtagere)(etat.vus), fichier = new File([image], "boxspine.png", { type: "image/png" });
+    // Le menu de partage du téléphone n'existe qu'en HTTPS ; ailleurs, l'image est téléchargée
+    if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [fichier] })) await navigator.share({ files: [fichier] }).catch(() => {});
+    else {
+      const lien = el("a", { href: URL.createObjectURL(image), download: fichier.name });
+      lien.click();
+      setTimeout(() => URL.revokeObjectURL(lien.href), 10000);
+    }
+  } finally { bouton.disabled = false; }
+});
+$("#texte-envies").addEventListener("click", () => copier(texteEnvies(etat.vus)).then(() => message(t("Liste copiée")), () => message(t("Copie impossible"))));
 $("#affichage").addEventListener("click", () => { etat.etagere = !etat.etagere; localStorage.setItem("etagere", etat.etagere ? "1" : "0"); afficher(); });
 $("#sens").addEventListener("click", () => { etat.inverse = !etat.inverse; afficher(); });
 if (LANGUE !== "fr") { $("#modele").href = "/boxspine-template.csv"; $("#export").href += `?langue=${LANGUE}`; }

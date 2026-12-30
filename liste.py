@@ -52,6 +52,7 @@ HEADERS = {
     "editeur": "editeur|editeurs|publisher|publishers",
     "notes": "notes|mes notes|commentaire|commentaires|remarque|remarques|comment|comments|description",
     "licence": "licence|serie|saga|franchise|series",
+    "etiquettes": "etiquettes|etiquette|tags|tag",
     "quantite": "quantite|qte|nombre|quantity|qty|copies",
     "duree": "duree|duree du jeu|temps|heures|playtime|hours|time to beat",
 }

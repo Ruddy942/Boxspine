@@ -35,6 +35,6 @@ Un tableau **Excel (`.xlsx`)** ou **CSV** (Google Sheets, LibreOffice, Numbers :
 | Liste | Liste, Wishlist | Collection ou Envie |
 | Type | Type, Category | Jeu, Console, Accessoire |
 | Format | Format | Physique, Numérique, Digital |
-| Autres | Année, Genre, Développeur, Éditeur, Licence, Durée, Quantité, Code-barres, Notes | |
+| Autres | Année, Genre, Développeur, Éditeur, Licence, Durée, Quantité, Code-barres, Notes, Étiquettes | |
 
 Le fichier « Liste seule, pour Excel » exporté par Boxspine se réimporte tel quel.

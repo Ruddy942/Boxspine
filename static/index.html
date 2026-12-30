@@ -29,7 +29,7 @@
 <nav class="onglets" id="onglets" aria-label="Listes"></nav>
 
 <main id="liste">
-  <div class="filtres"><div class="familles" id="familles" role="group" aria-label="Filtrer par famille de consoles"></div><div class="familles" id="formats" role="group" aria-label="Filtrer par format"></div><select id="genre" aria-label="Filtrer par genre"></select><span id="precis"></span></div>
+  <div class="filtres"><div class="familles" id="familles" role="group" aria-label="Filtrer par famille de consoles"></div><div class="familles" id="formats" role="group" aria-label="Filtrer par format"></div><select id="genre" aria-label="Filtrer par genre"></select><select id="etiquette" aria-label="Filtrer par étiquette" hidden></select><span id="precis"></span></div>
   <div class="rayons" id="rayons" role="group" aria-label="Filtrer par console"></div>
   <div class="barre">
     <p id="bilan" class="bilan" aria-live="polite"></p>
@@ -40,6 +40,8 @@
         <option value="titre">Titre</option><option value="licence" selected>Licence</option><option value="annee">Année de sortie</option>
         <option value="recent">Date d'ajout</option><option value="duree">Durée</option><option value="note">Note</option>
       </select>
+      <button type="button" id="partager" class="btn rond" aria-label="Image à partager" title="Image à partager"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM5 16l4-4 4 4 3-3 3 3M15.500 9h.01"/></svg></button>
+      <button type="button" id="texte-envies" class="btn" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10v11H9zM5 15V4h10"/></svg><span>Copier la liste</span></button>
       <button type="button" id="affichage" class="btn rond"></button>
       <button type="button" id="sens" class="btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M3.500 15.500 7 19l3.500-3.500M14 7h7M14 12h5M14 17h3"/></svg><span></span></button>
     </div>
@@ -96,6 +98,11 @@
 
       <fieldset><legend>Ranger dans</legend>
         <div class="choix"><label><input type="radio" name="liste" value="collection"><span>Ma collection</span></label><label><input type="radio" name="liste" value="envie"><span>Mes envies</span></label></div>
+      </fieldset>
+
+      <fieldset><legend>Étiquettes</legend>
+        <div class="familles" id="etiquettes-idees"></div>
+        <label><span class="cache">Étiquettes</span><input name="etiquettes" maxlength="200" placeholder="Ou écris les tiennes, séparées par des virgules" autocomplete="off"></label>
       </fieldset>
 
       <details id="options"><summary class="btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg>Plus d'options</summary>

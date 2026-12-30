@@ -351,6 +351,18 @@ class Tests(unittest.TestCase):
         self.assertEqual(Navigateur()("GET", "/api/tout")[0], 200)
 
 
+    def test_envie_possedee(self):
+        """Ajouter à la collection un jeu attendu le retire des envies, pas ceux d'une autre console."""
+        envie = self.ajoute(self.nav, "Grand Jeu : Zéro", liste="envie", notes="pour Noël")
+        autre = self.ajoute(self.nav, "Grand Jeu Zéro", liste="envie", console_id=2)
+        neuf = self.ajoute(self.nav, "grand jeu zero")
+        self.assertEqual(neuf["envies_retirees"], [envie["id"]])
+        self.assertEqual(neuf["notes"], "pour Noël")
+        ids = [o["id"] for o in self.nav("GET", "/api/tout")[1]["objets"]]
+        self.assertNotIn(envie["id"], ids)
+        self.assertIn(autre["id"], ids)
+
+
 class Migration(unittest.TestCase):
     def test_ancienne_base(self):
         """Une collection d'avant les profils se retrouve dans le premier."""
