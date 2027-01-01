@@ -47,6 +47,9 @@ One button switches between the shelf and the covers. Every game with its cover 
 ## And also
 
 - **Loans**: who borrowed what, and since when.
+- **Several at once**: select games to tag, mark or delete them together.
+- **No duplicates**: Boxspine tells you if you already have it.
+- **Offline list**: one file for your phone, to check your collection anywhere.
 - **Tags**: "to sell", "favourite" or your own, with a filter.
 - **Sharing**: your shelf as a picture, and your wishlist as a picture or text for gift ideas.
 - **Import and export**: import your Excel or CSV list, and export your collection whenever you want.

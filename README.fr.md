@@ -47,6 +47,9 @@ Un bouton passe de l'étagère aux jaquettes. Chaque jeu avec sa jaquette et sa 
 ## Et aussi
 
 - **Prêts** : qui a emprunté quoi, et depuis quand.
+- **Plusieurs d'un coup** : coche des jeux pour les étiqueter, les marquer ou les supprimer ensemble.
+- **Pas de doublon** : Boxspine te prévient si tu l'as déjà.
+- **Liste hors connexion** : un fichier sur ton téléphone, pour vérifier ta collection partout.
 - **Étiquettes** : « à revendre », « coup de cœur » ou les tiennes, avec un filtre.
 - **À partager** : ton étagère en image, et ta liste d'envies en image ou en texte pour les cadeaux.
 - **Import et export** : importe ta liste Excel ou CSV, et exporte ta collection quand tu veux.

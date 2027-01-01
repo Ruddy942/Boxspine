@@ -367,3 +367,14 @@ dt, dd { margin: 0; padding: 8px 0; border-top: 1px solid var(--trait); } dt { c
 @media (max-width: 580px) { .barre .etapes { justify-content: space-between; padding: 2px 16px; } }
 @media (max-width: 372px) { .haut h1 { font-size: 0; gap: 0; } .haut h1 img { width: 36px; height: 36px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Cocher plusieurs fiches */
+#selectionner[aria-pressed=true] { background: var(--fort); color: var(--sur-fort); }
+.selection .choisi { outline: 3px solid var(--texte); outline-offset: 1px; }
+.selection .tranche.choisi { transform: translateY(-12px); }
+.lot { position: fixed; left: 0; right: 0; bottom: 8px; max-width: 980px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 auto; width: calc(100% - 24px); box-sizing: border-box; padding: 10px 12px; border-radius: 16px; background: var(--plan); box-shadow: 0 6px 24px #0009, 0 0 0 1px var(--trait); }
+.lot[hidden] { display: none; }
+.lot .groupe { display: flex; flex-wrap: wrap; gap: 6px; } .lot input, .lot select { width: auto; max-width: 180px; min-height: 42px; }
+.lot .btn:disabled, .lot select:disabled { opacity: .45; }
+.doublon { margin: 0; color: var(--rouge); font-weight: 600; }
+body:has(#lot:not([hidden])) #liste { padding-bottom: 170px; }

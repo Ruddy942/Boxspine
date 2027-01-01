@@ -42,6 +42,7 @@
       </select>
       <button type="button" id="partager" class="btn rond" aria-label="Image à partager" title="Image à partager"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM5 16l4-4 4 4 3-3 3 3M15.500 9h.01"/></svg></button>
       <button type="button" id="texte-envies" class="btn" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10v11H9zM5 15V4h10"/></svg><span>Copier la liste</span></button>
+      <button type="button" id="selectionner" class="btn rond" aria-label="Cocher plusieurs fiches" title="Cocher plusieurs fiches" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 12l3 3 5-6"/></svg></button>
       <button type="button" id="affichage" class="btn rond"></button>
       <button type="button" id="sens" class="btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M3.500 15.500 7 19l3.500-3.500M14 7h7M14 12h5M14 17h3"/></svg><span></span></button>
     </div>
@@ -50,6 +51,16 @@
   <div id="vide" class="vide" hidden></div>
 </main>
 <article id="page" class="page" hidden></article>
+
+<div id="lot" class="lot" role="toolbar" aria-label="Actions sur les fiches cochées" hidden>
+  <strong id="lot-nombre"></strong>
+  <button type="button" id="lot-tout" class="btn">Tout cocher</button>
+  <span class="groupe"><input id="lot-etiquette" list="lot-etiquettes" maxlength="40" placeholder="Étiquette" aria-label="Étiquette" autocomplete="off"><datalist id="lot-etiquettes"></datalist>
+    <button type="button" id="lot-ajouter" class="btn" data-lot>Mettre</button><button type="button" id="lot-retirer" class="btn" data-lot>Enlever</button></span>
+  <select id="lot-avancement" aria-label="Marquer comme" data-lot><option value="">Marquer comme…</option></select>
+  <button type="button" id="lot-supprimer" class="btn danger" data-lot>Supprimer</button>
+  <button type="button" id="lot-fermer" class="btn fort">Terminé</button>
+</div>
 
 <dialog id="fiche" aria-labelledby="fiche-titre">
   <form id="form" novalidate>
@@ -223,6 +234,10 @@
       <label class="btn">Choisir un fichier<input class="cache" type="file" data-liste accept=".xlsx,.csv,.txt,.tsv,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
       <a class="info" id="modele" href="/modele-boxspine.csv" download>Télécharger un modèle</a>
       <p id="liste-info" class="erreur" role="alert"></p>
+    </section>
+    <section><h3>Liste hors connexion</h3>
+      <p class="info">Un fichier à garder sur ton téléphone, pour vérifier en brocante ce que tu as déjà.</p>
+      <button type="button" class="btn" id="poche">Emporter ma collection</button>
     </section>
     <section><h3>Copie de ma collection</h3>
       <p class="info">Fiches et images dans un seul fichier.</p>

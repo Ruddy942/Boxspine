@@ -260,6 +260,58 @@ function tranche(o) {
   else if (art) art.addEventListener("load", () => { couleurs.set(o.jaquette, couleurDos(art)); peindre(); }, { once: true });
   return n;
 }
+// La collection dans un seul fichier à ouvrir sans le serveur. La liste se lit même si le téléphone n'exécute pas le script
+const echapper = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function pageHorsConnexion(objets) {
+  const partie = (titre, liste) => {
+    const groupes = new Map();
+    for (const o of [...liste].sort((a, b) => consoleDe(a).nom.localeCompare(consoleDe(b).nom, LANGUE) || parTitre(a, b))) {
+      const nom = consoleDe(o).nom;
+      if (!groupes.has(nom)) groupes.set(nom, []);
+      const plus = [o.edition, o.type === "jeu" && o.liste !== "envie" && o.format === "numerique" && t("Numérique"), o.quantite > 1 && `× ${o.quantite}`].filter(Boolean).join(" · ");
+      groupes.get(nom).push(`<li>${echapper(o.titre)}${plus ? ` <small>${echapper(plus)}</small>` : ""}</li>`);
+    }
+    return `<section><h2>${echapper(titre)} (${liste.length})</h2>${[...groupes].map(([nom, lignes]) => `<div><h3>${echapper(nom)}</h3><ul>${lignes.join("")}</ul></div>`).join("") || "<p>–</p>"}</section>`;
+  };
+  const recherche = `const simple = (s) => s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+const champ = document.querySelector("input"), rien = document.querySelector("#rien");
+champ.hidden = false;
+champ.addEventListener("input", () => {
+  const mots = simple(champ.value).split(/\\s+/).filter(Boolean);
+  for (const li of document.querySelectorAll("li")) {
+    const texte = simple(li.textContent + " " + li.closest("div").querySelector("h3").textContent);
+    li.hidden = !mots.every((m) => texte.includes(m));
+  }
+  for (const bloc of document.querySelectorAll("div, section")) bloc.hidden = mots.length > 0 && !bloc.querySelector("li:not([hidden])");
+  rien.hidden = !mots.length || Boolean(document.querySelector("li:not([hidden])"));
+});`;
+  return `<!doctype html>
+<html lang="${LANGUE}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Boxspine</title>
+<style>
+body { font: 17px/1.4 system-ui, sans-serif; margin: 0 auto; max-width: 40rem; padding: 0 1rem 3rem; background: #14161c; color: #eef0f4; }
+input { position: sticky; top: 0; box-sizing: border-box; width: 100%; padding: .8rem; margin: .6rem 0; font: inherit; border-radius: .6rem; border: 1px solid #555b6b; background: #20232c; color: inherit; }
+h2 { margin: 1.5rem 0 .3rem; } h3 { margin: 1rem 0 .2rem; color: #9db4ff; font-size: 1rem; }
+ul { list-style: none; margin: 0; padding: 0; } li { padding: .35rem 0; border-bottom: 1px solid #2a2e39; } small { color: #9aa0ae; }
+[hidden] { display: none; }
+</style>
+<h1>Boxspine</h1>
+<p><small>${echapper(t("Liste du {date}", { date: new Date().toLocaleDateString(REGION) }))}</small></p>
+<input type="search" placeholder="${echapper(t("Titre ou console"))}" autocomplete="off" hidden>
+<p id="rien" hidden><b>${echapper(t("Pas dans ta liste"))}</b></p>
+${partie(t("Ma collection"), objets.filter((o) => o.liste === "collection"))}
+${partie(t("Envies"), objets.filter((o) => o.liste === "envie"))}
+<script>${recherche}<\/script>
+</html>`;
+}
+$("#poche").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([pageHorsConnexion(etat.objets)], { type: "text/html" }));
+  const lien = el("a", { href: url, download: "boxspine.html" });
+  document.body.append(lien);
+  lien.click();
+  lien.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+});
+
 // Pour les idées cadeaux : la liste d'envies en texte, rangée par console
 function texteEnvies(objets) {
   const groupes = new Map();
@@ -506,7 +558,7 @@ const surStats = () => location.hash === "#/stats" || Boolean(anneeVue());
 function onglets() {
   const barre = $("#onglets"), glisse = barre.scrollLeft;
   barre.replaceChildren(...ONGLETS.map(([id, nom, test]) => el("button", { type: "button", class: `o-${id}`, "aria-label": `${nom} (${total(etat.objets.filter(test))})`, "aria-current": !surStats() && etat.onglet === id && "page",
-    onclick: () => { etat.onglet = id; etat.genre = etat.etiquette = ""; etat.precis = etat.format = null; etat.choix.clear(); etat.avancement = null; versListe(); afficher(); } }, icone(ICONES[id]), el("small", {}, String(total(etat.objets.filter(test)))))),
+    onclick: () => { etat.onglet = id; etat.selection = null; etat.genre = etat.etiquette = ""; etat.precis = etat.format = null; etat.choix.clear(); etat.avancement = null; versListe(); afficher(); } }, icone(ICONES[id]), el("small", {}, String(total(etat.objets.filter(test)))))),
     el("button", { type: "button", class: "o-stats", "aria-label": t("Statistiques"), "aria-current": surStats() && "page", onclick: () => { location.hash = "#/stats"; } }, icone(ICONES.stats)));
   const actif = $("[aria-current]", barre);
   barre.scrollLeft = Math.min(actif.offsetLeft - 8, Math.max(glisse, actif.offsetLeft + actif.offsetWidth + 8 - barre.clientWidth));
@@ -591,6 +643,7 @@ function afficher() {
   $("#grille").className = debout ? "etagere" : "grille";
   $("#grille").replaceChildren(...(debout ? etagere(vus) : vus.map((o) => carte(o))));
   etat.vus = vus;
+  montrerSelection();
   $("#partager").hidden = !possible || !vus.length;
   $("#texte-envies").hidden = etat.onglet !== "envie" || !vus.length;
   $(".barre").hidden = !dansOnglet.length;
@@ -729,6 +782,7 @@ function ouvrir(o, defauts = {}) {
   $("#supprimer").textContent = t("Supprimer");
   $("#form-erreur").textContent = "";
   proposerEtiquettes();
+  verifierDoublon();
   fermerResultats();
   adapter();
   apercu();
@@ -746,6 +800,90 @@ function proposerEtiquettes() {
     proposerEtiquettes();
   } }, e)));
 }
+// Prévenir avant d'ajouter un jeu qu'on a déjà
+function verifierDoublon() {
+  let avis = $("#doublon");
+  if (!avis) { avis = el("p", { id: "doublon", class: "doublon", role: "status" }); $("#form-erreur").before(avis); }
+  const titre = !courant && form.titre.value.trim() && mots(form.titre.value);
+  const miens = titre ? etat.objets.filter((o) => o.liste === "collection" && o.type === form.type.value && mots(o.titre) === titre) : [];
+  avis.hidden = !miens.length;
+  if (miens.length) avis.textContent = t("Tu l'as déjà : {consoles}", { consoles: [...new Set(miens.map((o) => consoleDe(o).nom))].join(", ") });
+}
+
+// Cocher plusieurs fiches pour les modifier d'un coup. Seules les fiches affichées peuvent être cochées.
+function montrerSelection() {
+  const actif = etat.selection;
+  if (actif) {
+    const vus = new Set(etat.vus.map((o) => o.id));
+    for (const id of actif) if (!vus.has(id)) actif.delete(id);
+  }
+  $("#selectionner").hidden = !etat.vus?.length;
+  $("#selectionner").setAttribute("aria-pressed", String(Boolean(actif)));
+  $("#grille").classList.toggle("selection", Boolean(actif));
+  for (const a of $("#grille").querySelectorAll('a[href^="#/"]')) a.classList.toggle("choisi", Boolean(actif?.has(Number(a.hash.slice(2)))));
+  const barre = $("#lot");
+  barre.hidden = !actif;
+  if (!actif) return;
+  const n = actif.size;
+  $("#lot-nombre").textContent = pluriel(n, "coché", "cochés");
+  $("#lot-avancement").hidden = etat.onglet !== "collection";
+  for (const c of barre.querySelectorAll("[data-lot]")) c.disabled = !n;
+  $("#lot-supprimer").textContent = t("Supprimer");
+  $("#lot-etiquettes").replaceChildren(...[...new Set([...etat.objets.flatMap(etiquettesDe), t("Coup de cœur"), t("À revendre"), t("À tester")])].map((e) => el("option", { value: e })));
+}
+async function parLot(action, fini) {
+  const choisis = etat.objets.filter((o) => etat.selection.has(o.id));
+  $("#lot").inert = true;
+  let faits = 0;
+  try {
+    for (const o of choisis) {
+      $("#lot-nombre").textContent = `${faits + 1} / ${choisis.length}`;
+      await action(o);
+      faits++;
+    }
+    message(fini(faits));
+  } catch (err) { message(err.message); }
+  $("#lot").inert = false;
+  afficher();
+}
+const modifier = async (o, champs) => remplace(await api(`/api/objets/${o.id}`, "PUT", champs));
+function etiqueterLot(retirer) {
+  const nom = $("#lot-etiquette").value.replace(/,/g, " ").trim(), pareil = (e) => e.toLowerCase() === nom.toLowerCase();
+  if (!nom) return $("#lot-etiquette").focus();
+  parLot((o) => {
+    const autres = etiquettesDe(o).filter((e) => !pareil(e));
+    return modifier(o, { etiquettes: (retirer ? autres : [...autres, nom]).join(", ") });
+  }, (n) => t("{n} modifiés", { n }));
+}
+$("#selectionner").addEventListener("click", () => { etat.selection = etat.selection ? null : new Set(); montrerSelection(); });
+$("#grille").addEventListener("click", (e) => {
+  const a = etat.selection && e.target.closest('a[href^="#/"]');
+  if (!a) return;
+  e.preventDefault();
+  const id = Number(a.hash.slice(2));
+  if (!etat.selection.delete(id)) etat.selection.add(id);
+  montrerSelection();
+});
+$("#lot-tout").addEventListener("click", () => { etat.selection = new Set(etat.selection.size === etat.vus.length ? [] : etat.vus.map((o) => o.id)); montrerSelection(); });
+$("#lot-fermer").addEventListener("click", () => { etat.selection = null; montrerSelection(); });
+$("#lot-ajouter").addEventListener("click", () => etiqueterLot(false));
+$("#lot-retirer").addEventListener("click", () => etiqueterLot(true));
+$("#lot-avancement").addEventListener("change", (e) => {
+  const avancement = e.target.value;
+  e.target.value = "";
+  if (avancement) parLot((o) => o.type === "jeu" ? modifier(o, { avancement }) : null, (n) => t("{n} modifiés", { n }));
+});
+$("#lot-supprimer").addEventListener("click", (e) => {
+  if (e.target.textContent === t("Supprimer")) { e.target.textContent = t("Confirmer : supprimer {n}", { n: etat.selection.size }); return; }
+  parLot(async (o) => {
+    await api(`/api/objets/${o.id}`, "DELETE");
+    etat.objets = etat.objets.filter((x) => x.id !== o.id);
+    etat.selection.delete(o.id);
+  }, (n) => t("{n} supprimés", { n }));
+});
+for (const evenement of ["input", "change"]) form.addEventListener(evenement, verifierDoublon);
+$("#lot-avancement").append(...Object.entries(LIBELLES).map(([cle, nom]) => el("option", { value: cle }, nom)));
+
 function nouveau() {
   ouvrir(null, { type: { consoles: "console", accessoires: "accessoire" }[etat.onglet] ?? "jeu", liste: etat.onglet === "envie" ? "envie" : "collection", console_id: etat.choix.size === 1 ? [...etat.choix][0] : null });
   if (matchMedia("(hover: hover)").matches) form.titre.focus();
@@ -792,6 +930,7 @@ function choisir(r) {
   lien = { igdb_id: r.igdb_id, modele: "" };
   if (r.igdb_id !== courant?.igdb_id) form.duree.value = "";
   for (const k of ["annee", "genre", "developpeur", "editeur"]) if (r[k]) form[k].value = k === "genre" ? genresVus(r) : r[k];
+  verifierDoublon();
   remplirConsoles(r.console_ids);
   if (r.image) image = { igdb: r.image };
   fermerResultats();
